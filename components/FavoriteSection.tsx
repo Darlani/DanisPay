@@ -57,7 +57,7 @@ export default function FavoriteSection({
           {favoriteBrands.map((product) => (
             <div
               key={product.id || product.slug}
-              className="group relative flex flex-col items-center text-center transition-transform duration-300 w-full max-w-[88px] sm:max-w-[100px]"
+              className="group relative flex flex-col items-center text-center transition-transform duration-300 w-full max-w-22 sm:max-w-25"
             >
               {/* Tombol Hapus Favorit Cepat (Icon Hati Pojok Atas) */}
               <button
@@ -94,7 +94,7 @@ export default function FavoriteSection({
                     </div>
                   )}
                   {/* Subtle Gloss Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-white/10 pointer-events-none" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-white/10 pointer-events-none" />
                 </div>
 
                 {/* Teks Nama Produk di Luar Icon */}

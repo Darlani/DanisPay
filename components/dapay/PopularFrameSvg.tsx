@@ -11,7 +11,7 @@ export default function PopularFrameSvg({ children, className = '' }: PopularFra
   return (
     <div className={`relative w-full ${className}`}>
       {/* Frame container: adaptive min-height on mobile/tablet, exact 2030/440 aspect-ratio on desktop */}
-      <div className="relative w-full min-h-[225px] sm:min-h-[190px] md:min-h-[195px] lg:min-h-[210px] xl:min-h-0 xl:aspect-[2030/440]">
+      <div className="relative w-full min-h-56.25 sm:min-h-47.5 md:min-h-48.75 lg:min-h-52.5 xl:min-h-0 xl:aspect-2030/440">
         {/* Vector SVG Frame (preserveAspectRatio="none" allows seamless vertical expansion on small screens) */}
         <svg viewBox="0 0 2030 440" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 w-full h-full overflow-visible pointer-events-none">
       <defs>

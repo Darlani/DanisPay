@@ -169,10 +169,7 @@ export default function InterfacePascabayar(props: any) {
   return (
     <div className="min-h-screen bg-[#bcefe5] text-slate-900 font-sans tracking-tight relative pb-32">
       <div className="relative">
-        <div
-          className="h-48 w-full absolute top-0 z-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/background/header-bg.png')", backgroundColor: '#002C5F' }}
-        />
+        <div className="h-48 w-full absolute top-0 z-0 bg-[#002C5F]" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 pt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
 

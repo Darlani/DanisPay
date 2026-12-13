@@ -3,7 +3,8 @@
 import { useRef, useState, useEffect, useMemo } from "react";
 import {
   Info, ChevronRight, CheckCircle2, ShoppingCart,
-  ShieldCheck, CircleDollarSign, Zap, Loader2, Award
+  ShieldCheck, CircleDollarSign, Loader2, Award,
+  HelpCircle, User
 } from "lucide-react";
 
 // IMPORT KOMPONEN SHARED
@@ -11,6 +12,11 @@ import OrderConfirmationModal from "./shared/OrderConfirmationModal";
 import StickyBottomBar from "./shared/StickyBottomBar";
 import PaymentSection from "./shared/PaymentSection";
 import ContactAndPromoSection from "./shared/ContactAndPromoSection";
+import DaPayNominalCard from "@/components/dapay/DaPayNominalCard";
+import DaPayAmbientBackground from "@/components/dapay/DaPayAmbientBackground";
+import DaPayCyberFrame from "@/components/dapay/DaPayCyberFrame";
+import DaPayRegionFlag, { getRegionCode } from "@/components/dapay/DaPayRegionFlag";
+import DaPayViewMoreButton from "@/components/dapay/DaPayViewMoreButton";
 import { useI18n } from "@/lib/i18n/context";
 
 interface InterfaceGameProps {
@@ -256,9 +262,12 @@ export default function InterfaceGame(props: InterfaceGameProps) {
     return () => clearInterval(interval);
   }, [isModalOpen, errorMsg, isChecking]);
 
+  const step1Ref = useRef<HTMLDivElement>(null);
   const step2Ref = useRef<HTMLDivElement>(null);
   const step3Ref = useRef<HTMLDivElement>(null);
   const step4Ref = useRef<HTMLDivElement>(null);
+  const accInputRef = useRef<HTMLInputElement>(null);
+  const zoneInputRef = useRef<HTMLInputElement>(null);
 
   const selectedItem = product.items.find((item: any) => String(item.id) === String(selectedItemId));
   const nominalHemat = (basePrice - totalPrice) - usedCoinsAmount;
@@ -409,11 +418,32 @@ export default function InterfaceGame(props: InterfaceGameProps) {
                             (!!selectedPayment || totalPrice === 0) &&
                             (!isMLBB || zoneId.length >= 3);
 
-  const scrollToNext = (ref: React.RefObject<HTMLDivElement | null>) => {
+  const scrollToNext = (ref: React.RefObject<HTMLDivElement | null>, block: ScrollLogicalPosition = "center") => {
     if (ref.current) {
       setTimeout(() => {
-        ref.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        ref.current?.scrollIntoView({ behavior: "smooth", block });
       }, 100);
+    }
+  };
+
+  // Arahkan user saat menekan "Lengkapi Data" ke step 1/2/3 yang masih kurang (abaikan 4 & 5)
+  const handleIncompleteAction = () => {
+    if (!selectedItemId) {
+      scrollToNext(step1Ref, "start");
+      return;
+    }
+    if (accId.length < 3) {
+      scrollToNext(step2Ref);
+      setTimeout(() => accInputRef.current?.focus({ preventScroll: true }), 420);
+      return;
+    }
+    if (isMLBB && zoneId.length < 3) {
+      scrollToNext(step2Ref);
+      setTimeout(() => zoneInputRef.current?.focus({ preventScroll: true }), 420);
+      return;
+    }
+    if (!selectedPayment && totalPrice > 0) {
+      scrollToNext(step3Ref);
     }
   };
 
@@ -465,19 +495,15 @@ export default function InterfaceGame(props: InterfaceGameProps) {
   if (!product) return null;
 
   return (
-    <div className="min-h-screen bg-[#bcefe5] text-slate-900 font-sans tracking-tight relative">
-      <div className="relative pb-10">
-
-        <div
-          className="h-48 w-full absolute top-0 z-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/background/header-bg.png')", backgroundColor: '#002C5F' }}
-        />
+    <div className="min-h-screen bg-[#040a16] text-slate-100 font-sans tracking-tight relative overflow-x-clip">
+      <DaPayAmbientBackground />
+      <div className="relative z-10 pb-10">
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 pt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
 
           {/* KOLOM KIRI (INFO PRODUK & PANDUAN INTERAKTIF RESMI) */}
           <div className="lg:col-span-1 lg:sticky lg:top-24 lg:self-start z-20 space-y-4 relative">
-            <div className="bg-white p-5 sm:p-6 rounded-3xl sm:rounded-4xl shadow-xl shadow-slate-200/50 border border-slate-100 space-y-5">
+            <DaPayCyberFrame contentClassName="px-5 pt-7 pb-7 sm:px-6 sm:pt-8 sm:pb-8 space-y-5">
               {/* Header: Logo Game (Kiri) + Info Judul & Badge (Kanan) */}
               <div className="flex items-center gap-3.5">
                 <div className="relative shrink-0">
@@ -485,58 +511,81 @@ export default function InterfaceGame(props: InterfaceGameProps) {
                   <img
                     src={product.img}
                     alt={product.name}
-                    className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl sm:rounded-3xl object-cover shadow-sm border border-slate-100"
+                    className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl object-cover shadow-[0_0_16px_rgba(56,189,248,0.28)] border border-sky-400/45"
                   />
                 </div>
-                <div className="flex flex-col items-start gap-1 min-w-0">
-                  <span className="bg-[#15803d] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                <div className="flex flex-col items-start gap-1.5 min-w-0">
+                  <span className="bg-linear-to-r from-sky-500 to-blue-600 border border-sky-300/40 text-white text-[10px] font-black px-3 py-0.5 rounded-full uppercase tracking-wider shadow-[0_0_12px_rgba(56,189,248,0.4)]">
                     TOP UP
                   </span>
-                  <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-tight line-clamp-2">
+                  <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight uppercase leading-tight line-clamp-2">
                     {product.name}
                   </h1>
                 </div>
               </div>
 
               {/* Trust Badges: Official Supply & Safe + Money Back Guaranteed */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
-                <div className="bg-slate-100/90 rounded-full px-3 py-2 flex items-center gap-2 border border-slate-200/40">
-                  <div className="w-5 h-5 rounded-full bg-slate-600 text-white flex items-center justify-center shrink-0">
-                    <ShieldCheck size={12} strokeWidth={2.5} />
+              <div className="grid grid-cols-2 gap-2 sm:gap-2.5 pt-0.5">
+                {[
+                  {
+                    key: "official",
+                    icon: <ShieldCheck size={14} strokeWidth={2.5} />,
+                    iconClass: "bg-amber-500/15 text-amber-400 border-amber-400/45 shadow-[0_0_10px_rgba(245,158,11,0.25)]",
+                    label: t("products.common.officialSupplySafe"),
+                  },
+                  {
+                    key: "moneyback",
+                    icon: <Award size={14} strokeWidth={2.5} />,
+                    iconClass: "bg-sky-500/15 text-sky-400 border-sky-400/45 shadow-[0_0_10px_rgba(56,189,248,0.25)]",
+                    label: t("products.common.moneyBackGuaranteed"),
+                  },
+                ].map((badge) => (
+                  <div
+                    key={badge.key}
+                    className="@container min-w-0 bg-[#0b1c36]/90 rounded-2xl px-2.5 sm:px-3 py-2 sm:py-2.5 flex items-center gap-2 sm:gap-2.5 border border-sky-400/20 shadow-inner overflow-hidden"
+                  >
+                    <div className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 border ${badge.iconClass}`}>
+                      {badge.icon}
+                    </div>
+                    <span className="min-w-0 flex-1 text-[clamp(8.5px,8.2cqw,11px)] font-semibold text-slate-200 leading-tight wrap-break-word">
+                      {badge.label}
+                    </span>
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-700 whitespace-nowrap truncate">
-                    {t("products.common.officialSupplySafe")}
-                  </span>
-                </div>
-
-                <div className="bg-slate-100/90 rounded-full px-3 py-2 flex items-center gap-2 border border-slate-200/40">
-                  <div className="w-5 h-5 rounded-full bg-slate-600 text-white flex items-center justify-center shrink-0">
-                    <Award size={12} strokeWidth={2.5} />
-                  </div>
-                  <span className="text-[11px] font-semibold text-slate-700 whitespace-nowrap truncate">
-                    {t("products.common.moneyBackGuaranteed")}
-                  </span>
-                </div>
+                ))}
               </div>
 
               {/* Panduan Top Up Interaktif (5 Step Checklist) */}
-              <div className="space-y-3 pt-1">
-                <h3 className="font-extrabold text-sm sm:text-base text-slate-900 tracking-tight border-b border-slate-100 pb-2.5">
-                  {t("products.common.guideTopup")}
-                </h3>
+              <div className="space-y-3.5 pt-1">
+                <div className="space-y-2.5">
+                  <h3 className="font-extrabold text-sm sm:text-base text-white tracking-tight">
+                    {t("products.common.guideTopup")}
+                  </h3>
+                  <div className="h-px w-full bg-linear-to-r from-sky-400/50 via-sky-500/20 to-transparent" />
+                </div>
+
                 <ul className="space-y-3">
                   {steps.map((step) => (
                     <li key={step.id} className="flex items-start gap-3">
-                      <span className={`text-sm font-medium mt-0.5 ${step.completed ? 'text-green-500 font-bold' : 'text-slate-400'}`}>
-                        {step.id}.
+                      <span
+                        className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 border transition-all ${
+                          step.completed
+                            ? "bg-sky-500/30 border-sky-300 text-sky-200 shadow-[0_0_10px_rgba(56,189,248,0.45)]"
+                            : "bg-[#0c213f] border-sky-400/45 text-sky-300 shadow-[0_0_8px_rgba(14,165,233,0.18)]"
+                        }`}
+                      >
+                        {step.id}
                       </span>
                       <div className="w-full">
                         <div className="flex items-center justify-between gap-2">
-                          <p className={`text-sm leading-snug transition-all ${step.completed ? 'text-green-600 font-bold' : 'text-slate-500 font-medium'}`}>
+                          <p
+                            className={`text-sm leading-snug transition-all ${
+                              step.completed ? "text-sky-300 font-bold" : "text-slate-300 font-medium"
+                            }`}
+                          >
                             {step.label}
                           </p>
                           {step.completed && (
-                            <CheckCircle2 size={16} className="text-green-500 shrink-0 animate-in zoom-in" />
+                            <CheckCircle2 size={16} className="text-sky-400 shrink-0 animate-in zoom-in" />
                           )}
                         </div>
                       </div>
@@ -544,376 +593,301 @@ export default function InterfaceGame(props: InterfaceGameProps) {
                   ))}
 
                   {isReadyToCheckout && (
-                    <li className="mt-4 p-4 bg-blue-50 border border-blue-100 rounded-2xl animate-in fade-in shadow-sm list-none shadow-blue-100">
+                    <li className="mt-4 p-4 bg-linear-to-r from-sky-500/15 to-blue-600/15 border border-sky-400/40 rounded-2xl animate-in fade-in shadow-sm list-none">
                       <div className="flex items-center gap-3">
-                        <div className="bg-blue-600 p-2 rounded-xl text-white shadow-lg shadow-blue-200">
+                        <div className="bg-linear-to-br from-sky-500 to-blue-600 p-2 rounded-xl text-white shadow-lg shadow-sky-950/60">
                           <ShoppingCart size={18} className="animate-bounce" />
                         </div>
                         <div>
-                          <p className="text-[10px] font-black text-blue-700 uppercase leading-none mb-1">
+                          <p className="text-[10px] font-black text-sky-300 uppercase leading-none mb-1">
                             {t("products.common.readyToTransact")}
                           </p>
-                          <p className="text-[11px] font-bold text-blue-600 italic leading-none">
+                          <p className="text-[11px] font-bold text-amber-300 italic leading-none">
                             {t("products.common.buyNowHint")}
                           </p>
                         </div>
-                        <ChevronRight size={16} className="ml-auto text-blue-400 animate-pulse" />
+                        <ChevronRight size={16} className="ml-auto text-sky-400 animate-pulse" />
                       </div>
                     </li>
                   )}
                 </ul>
               </div>
-            </div>
+            </DaPayCyberFrame>
           </div>
 
           {/* KOLOM KANAN (FORM) */}
           <div className="lg:col-span-2 space-y-8">
 
             {/* STEP 1: PILIH NOMINAL */}
-            <section className="bg-white rounded-2xl sm:rounded-3xl shadow-md hover:shadow-lg transition-shadow duration-300 border border-[#B2DFDB]/40 overflow-hidden relative">
-              <div className="flex items-stretch border-b border-[#E0F2F1] bg-[#F5FBFA]">
-                <div className="bg-[#00695C] w-8 sm:w-10 flex items-center justify-center text-white font-black text-base sm:text-lg shrink-0 shadow-[2px_0_10px_rgba(0,0,0,0.1)] z-10">
-                  1
-                </div>
-                <div className="py-2 px-3 sm:py-2.5 sm:px-4 flex flex-col justify-center">
-                  <h2 className="font-black text-sm sm:text-base tracking-tight text-slate-800 leading-none">{t("products.common.selectNominal")}</h2>
-                  <p className="text-[9px] sm:text-[10px] font-medium text-slate-500 tracking-wide mt-1 lowercase first-letter:uppercase">{t("products.common.instantTopupAvailable")}</p>
-                </div>
-              </div>
-
-              <div className="p-2 sm:p-8 space-y-6">
-                {/* RENDER MENU TABS DINAMIS */}
-                {product.name.toLowerCase().includes('free fire') || product.name.toLowerCase().includes('mobile legends') || product.name.toLowerCase().includes('mlbb') ? (
-                  <div className="flex flex-col gap-3">
-                    {/* TIER 1: REGION */}
-                    {availableRegions.length > 0 && (
-                      <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-1 hide-scrollbar select-none scroll-smooth">
-                        {availableRegions.map((reg) => (
+            <DaPayCyberFrame
+              variant="step"
+              sectionRef={step1Ref}
+              className="scroll-mt-24"
+              stepNumber={1}
+              stepTitle={t("products.common.selectNominal")}
+              stepSubtitle={t("products.common.instantTopupAvailable")}
+              contentClassName="p-4 sm:p-6 space-y-6"
+            >
+              {/* RENDER MENU TABS DINAMIS */}
+              {product.name.toLowerCase().includes('free fire') || product.name.toLowerCase().includes('mobile legends') || product.name.toLowerCase().includes('mlbb') ? (
+                <div className="flex flex-col gap-3">
+                  {/* TIER 1: REGION */}
+                  {availableRegions.length > 0 && (
+                    <div className="flex gap-2 sm:gap-2.5 overflow-x-auto py-2 px-2 -mx-2 -my-1.5 hide-scrollbar select-none scroll-smooth">
+                      {availableRegions.map((reg) => {
+                        const isActive = advRegion === reg;
+                        const regionCode = getRegionCode(reg);
+                        return (
                           <button
                             key={reg}
+                            type="button"
                             onClick={() => { setAdvRegion(reg); setShowAllItems(false); }}
-                            className={`px-2.5 sm:px-4 h-7 sm:h-10 flex items-center justify-center rounded-xl sm:rounded-2xl text-[9px] sm:text-[12px] font-black tracking-tight sm:tracking-normal transition-all border sm:border-2 shrink-0 whitespace-nowrap cursor-pointer ${
-                              advRegion === reg
-                                ? "bg-[#64d1c4] border-[#63cdc1] text-white shadow-md shadow-teal-900/20 flex-1"
-                                : "bg-[#F5FBFA] border-[#E0F2F1] text-slate-400 hover:border-[#80CBC4] flex-1"
+                            className={`px-3 sm:px-4 h-9 sm:h-10 flex-1 min-w-fit flex items-center justify-center gap-1.5 sm:gap-2 rounded-full text-[11px] sm:text-[13px] transition-all duration-200 shrink-0 whitespace-nowrap cursor-pointer border ${
+                              isActive
+                                ? "bg-[linear-gradient(180deg,#027bff_0%,#0052ef_55%,#0042c7_100%)] border-[#00e5ff] text-white font-bold shadow-[0_0_16px_rgba(0,229,255,0.55),inset_0_1px_1px_rgba(186,230,253,0.45)]"
+                                : "bg-[#041022]/90 border-sky-400/25 text-slate-200 font-semibold shadow-[inset_0_1px_0_rgba(56,189,248,0.08)] hover:border-cyan-400/60 hover:bg-[#071936]/95 hover:text-white"
                             }`}
                           >
-                            {reg === "Indonesia" ? "🇮🇩 " : reg === "Singapura" ? "🇸🇬 " : reg === "Malaysia" ? "🇲🇾 " : reg === "Filipina" ? "🇵🇭 " : reg === "Thailand" ? "🇹🇭 " : reg === "Brazil" ? "🇧🇷 " : reg === "Russia" ? "🇷🇺 " : reg === "Turkey" ? "🇹🇷 " : reg === "Vietnam" ? "🇻🇳 " : "🌍 "}{reg}
+                            <DaPayRegionFlag region={reg} />
+                            <span className="flex items-baseline gap-1 sm:gap-1.5 tracking-tight">
+                              {regionCode && (
+                                <span
+                                  className={`text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold ${
+                                    isActive ? "text-sky-100/95" : "text-slate-400"
+                                  }`}
+                                >
+                                  {regionCode}
+                                </span>
+                              )}
+                              <span>{reg}</span>
+                            </span>
                           </button>
-                        ))}
-                      </div>
-                    )}
+                        );
+                      })}
+                    </div>
+                  )}
 
-                    {/* TIER 2: KATEGORI */}
-                    {availableCategories.length > 0 && (
-                      <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-1 hide-scrollbar select-none scroll-smooth animate-in slide-in-from-top-2 fade-in">
-                        {availableCategories.map((cat) => (
-                          <button
-                            key={cat}
-                            onClick={() => { setAdvCategory(cat); setShowAllItems(false); }}
-                            className={`px-3 sm:px-5 h-7 sm:h-9 flex items-center justify-center rounded-full text-[9px] sm:text-[11px] font-bold uppercase tracking-widest transition-all shrink-0 whitespace-nowrap cursor-pointer ${
-                              advCategory === cat
-                                ? "bg-[#00695C] text-white shadow-sm"
-                                : "bg-white border border-[#B2DFDB] text-slate-500 hover:bg-[#E0F2F1]"
-                            }`}
-                          >
-                            {cat}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                  {/* TIER 2: KATEGORI */}
+                  {availableCategories.length > 0 && (
+                    <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-1 hide-scrollbar select-none scroll-smooth animate-in slide-in-from-top-2 fade-in">
+                      {availableCategories.map((cat) => (
+                        <button
+                          key={cat}
+                          onClick={() => { setAdvCategory(cat); setShowAllItems(false); }}
+                          className={`px-3.5 sm:px-5 h-7 sm:h-9 flex items-center justify-center rounded-full text-[9px] sm:text-[11px] font-bold uppercase tracking-widest transition-all border shrink-0 whitespace-nowrap cursor-pointer ${
+                            advCategory === cat
+                              ? "bg-linear-to-r from-sky-500 to-blue-500 border-sky-300/60 text-white shadow-[0_0_14px_rgba(56,189,248,0.38)]"
+                              : "bg-[#071429]/70 border-sky-400/20 text-slate-300 hover:border-sky-400/50 hover:text-white"
+                          }`}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
-                    {/* TIER 3: SUB-KATEGORI */}
-                    {(advCategory === "Membership" || advCategory === "Membership & Pass") && availableSubCats.length > 1 && (
-                      <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 sm:pb-4 hide-scrollbar select-none scroll-smooth animate-in slide-in-from-left-4 fade-in">
-                        {availableSubCats.map((sub) => (
-                          <button
-                            key={sub}
-                            onClick={() => { setAdvSubCategory(sub); setShowAllItems(false); }}
-                            className={`px-2.5 sm:px-3 h-6 sm:h-8 flex items-center justify-center rounded-lg text-[8px] sm:text-[10px] font-bold italic tracking-tight transition-all border shrink-0 whitespace-nowrap cursor-pointer ${
-                              advSubCategory === sub
-                                ? "bg-[#FFC107] border-[#FFB300] text-slate-900 shadow-sm"
-                                : "bg-white border-slate-200 text-slate-400 hover:border-slate-300 hover:bg-slate-50"
-                            }`}
-                          >
-                            {sub === "Paket Multiplier" ? "Mingguan x2, x3..." : sub}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                  {/* TIER 3: SUB-KATEGORI */}
+                  {(advCategory === "Membership" || advCategory === "Membership & Pass") && availableSubCats.length > 1 && (
+                    <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 sm:pb-4 hide-scrollbar select-none scroll-smooth animate-in slide-in-from-left-4 fade-in">
+                      {availableSubCats.map((sub) => (
+                        <button
+                          key={sub}
+                          onClick={() => { setAdvSubCategory(sub); setShowAllItems(false); }}
+                          className={`px-2.5 sm:px-3 h-6 sm:h-8 flex items-center justify-center rounded-lg text-[8px] sm:text-[10px] font-bold italic tracking-tight transition-all border shrink-0 whitespace-nowrap cursor-pointer ${
+                            advSubCategory === sub
+                              ? "bg-[#FFC107] border-[#FFB300] text-slate-950 shadow-sm"
+                              : "bg-[#071429]/70 border-sky-400/20 text-slate-300 hover:border-sky-400/50 hover:text-white"
+                          }`}
+                        >
+                          {sub === "Paket Multiplier" ? "Mingguan x2, x3..." : sub}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : availableSubBrands.length > 1 ? (
+                <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 sm:pb-4 hide-scrollbar select-none scroll-smooth">
+                  {availableSubBrands.map((tab: string) => (
+                    <button
+                      key={tab}
+                      onClick={() => { setActiveTab(tab); setShowAllItems(false); }}
+                      className={`px-3 sm:px-4 h-8 sm:h-10 flex items-center justify-center rounded-full text-[9px] sm:text-[12px] font-black capitalize tracking-tight sm:tracking-normal transition-all border shrink-0 whitespace-nowrap cursor-pointer ${
+                        activeTab === tab
+                          ? "bg-linear-to-r from-blue-600 via-sky-500 to-cyan-500 border-sky-300/75 text-white shadow-[0_0_16px_rgba(14,165,233,0.45)]"
+                          : "bg-[#071429]/80 border-sky-400/25 text-slate-300 hover:border-sky-400/55 hover:text-white"
+                      }`}
+                    >
+                      {tab.replace(/-/g, ' ')}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+
+              <div className="grid grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4 px-0">
+                {filteredItems.map((opt: any, index: number) => {
+                  const isEnabled = opt.is_active ?? true;
+                  const promoLabel = opt.promo_label;
+                  const discountPersen = opt.discount || 0;
+
+                  const hargaAsli = opt.price;
+                  const nominalPotongan = Math.floor(hargaAsli * (discountPersen / 100));
+                  const hargaSetelahDiskon = hargaAsli - nominalPotongan;
+                  const itemCashback = opt.cashback || opt.estimasi_cashback || 0;
+
+                  if (!showAllItems && index >= 8) return null;
+
+                  let cleanLabel = opt.label
+                    .replace(new RegExp(product.name, 'gi'), '')
+                    .replace(new RegExp(activeTab, 'gi'), '')
+                    .replace(/MOBILE\s*LEGENDS?/gi, '')
+                    .replace(/FREE\s*FIRE/gi, '')
+                    .replace(/^[-_\s]+|[-_\s]+$/g, '')
+                    .trim();
+
+                  if (!cleanLabel) cleanLabel = opt.label;
+
+                  return (
+                    <DaPayNominalCard
+                      key={opt.id}
+                      productName={product.name}
+                      label={cleanLabel}
+                      formattedPrice={formatRupiah(hargaSetelahDiskon)}
+                      formattedOriginalPrice={discountPersen > 0 ? formatRupiah(hargaAsli) : undefined}
+                      discountPercent={discountPersen}
+                      promoLabel={promoLabel}
+                      cashback={itemCashback}
+                      isMounted={isMounted}
+                      selected={selectedItemId === opt.id}
+                      disabled={!isEnabled}
+                      onClick={() => { setSelectedItemId(opt.id); scrollToNext(step2Ref); }}
+                    />
+                  );
+                })}
+              </div>
+
+              {filteredItems.length === 0 && (
+                <div className="col-span-full py-12 flex flex-col items-center justify-center text-center bg-[#061224] rounded-3xl border border-dashed border-sky-400/30 animate-in fade-in zoom-in duration-500 mb-6">
+                  <div className="bg-[#0b1f3b] p-5 rounded-full mb-4 shadow-sm border border-sky-400/30">
+                    <Info className="text-sky-400" size={40} />
                   </div>
-                ) : availableSubBrands.length > 1 ? (
-                  <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2 sm:pb-4 hide-scrollbar select-none scroll-smooth">
-                    {availableSubBrands.map((tab: string) => (
-                      <button
-                        key={tab}
-                        onClick={() => { setActiveTab(tab); setShowAllItems(false); }}
-                        className={`px-2.5 sm:px-4 h-7 sm:h-10 flex items-center justify-center rounded-xl sm:rounded-2xl text-[9px] sm:text-[12px] font-black capitalize tracking-tight sm:tracking-normal transition-all border sm:border-2 shrink-0 whitespace-nowrap cursor-pointer ${
-                          activeTab === tab ? "bg-[#64d1c4] border-[#63cdc1] text-white shadow-md sm:shadow-lg shadow-teal-900/20" : "bg-white border-[#E0F2F1] text-slate-400 hover:border-[#80CBC4]"
-                        }`}
-                      >
-                        {tab.replace(/-/g, ' ')}
-                      </button>
-                    ))}
+                  <h3 className="text-slate-200 font-black text-lg uppercase italic leading-none">{t("products.common.stockRefreshingTitle")}</h3>
+                  <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2 max-w-62.5 leading-relaxed text-center">
+                    {t("products.common.stockRefreshing")}
+                  </p>
+                </div>
+              )}
+
+              {!showAllItems && filteredItems.length > 8 && (
+                <DaPayViewMoreButton
+                  label={t("products.common.viewMoreNominals", { count: filteredItems.length - 8 })}
+                  onClick={() => setShowAllItems(true)}
+                  className="mt-1! sm:mt-3!"
+                />
+              )}
+            </DaPayCyberFrame>
+
+            {/* STEP 2: DETAIL AKUN */}
+            <DaPayCyberFrame
+              variant="step"
+              sectionRef={step2Ref}
+              stepNumber={2}
+              stepTitle={t("products.common.enterAccountDetails")}
+              stepSubtitle={t("products.common.accountDataMustBeCorrect")}
+              stepShowGoldStep={false}
+              stepHeaderRight={
+                <button
+                  type="button"
+                  className="flex items-center gap-1 sm:gap-1.5 mt-1 bg-[#061834]/90 hover:bg-sky-500/20 text-slate-100 hover:text-white px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider transition-all border border-sky-400/45 hover:border-cyan-300/80 shadow-[0_0_12px_rgba(14,165,233,0.18)] cursor-pointer shrink-0"
+                >
+                  <HelpCircle size={13} strokeWidth={2.2} className="text-cyan-400 shrink-0" />
+                  <span>{t("products.common.guide")}</span>
+                </button>
+              }
+              contentClassName="p-4 sm:p-6"
+            >
+              <div className="flex flex-col md:flex-row gap-4 md:gap-6">
+                <div className="flex-1 space-y-2.5">
+                  <label className="text-[11px] font-bold text-slate-200 uppercase tracking-widest flex items-center gap-2 justify-start">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.85)]" />
+                    <span>{getDynamicLabel()}</span>
+                  </label>
+                  <div className="relative group">
+                    <User
+                      size={17}
+                      strokeWidth={2}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-cyan-400/85 group-focus-within:text-cyan-300 transition-colors"
+                    />
+                    <input
+                      ref={accInputRef}
+                      type="text"
+                      value={accId}
+                      onChange={(e) => { setAccId(e.target.value); setCustomerName(""); setErrorMsg(""); }}
+                      placeholder={t("products.game.enterUid", { label: getDynamicLabel() })}
+                      className="w-full bg-[#041022]/90 border border-sky-400/40 hover:border-sky-400/65 focus:border-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.28),inset_0_0_12px_rgba(14,165,233,0.12)] py-3 pl-10 sm:pl-11 pr-4 sm:py-3.5 sm:pr-5 rounded-xl sm:rounded-2xl outline-none text-sm sm:text-[15px] font-semibold text-white transition-all placeholder:text-slate-400/80"
+                    />
                   </div>
-                ) : null}
+                  {customerName && (
+                    <p className="text-[10px] font-black text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 p-2 rounded-lg animate-in zoom-in uppercase">
+                      👤 {t("products.game.nicknameLabel")}: {customerName}
+                    </p>
+                  )}
+                  {errorMsg && (
+                    <p className={`text-[10px] font-black italic ${errorMsg.includes('antrean') || errorMsg.includes('Pending') ? 'text-cyan-300' : 'text-rose-400'}`}>
+                      {errorMsg.includes('antrean') || errorMsg.includes('Pending') ? t("products.game.securingPath") : t("products.game.idNotFoundServerBusy")}
+                    </p>
+                  )}
+                </div>
 
-                <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4 gap-2 sm:gap-3 px-0">
-                  {filteredItems.map((opt: any, index: number) => {
-                    const isEnabled = opt.is_active ?? true;
-                    const promoLabel = opt.promo_label;
-                    const discountPersen = opt.discount || 0;
-
-                    const hargaAsli = opt.price;
-                    const nominalPotongan = Math.floor(hargaAsli * (discountPersen / 100));
-                    const hargaSetelahDiskon = hargaAsli - nominalPotongan;
-                    const itemCashback = opt.cashback || opt.estimasi_cashback || 0;
-
-                    if (!showAllItems && index >= 8) return null;
-
-                    let cleanLabel = opt.label
-                      .replace(new RegExp(product.name, 'gi'), '')
-                      .replace(new RegExp(activeTab, 'gi'), '')
-                      .replace(/MOBILE\s*LEGENDS?/gi, '')
-                      .replace(/FREE\s*FIRE/gi, '')
-                      .replace(/^[-_\s]+|[-_\s]+$/g, '')
-                      .trim();
-
-                    if (!cleanLabel) cleanLabel = opt.label;
-
+                {isMLBB && (
+                  <div className="w-full md:w-1/3 space-y-2.5 animate-in fade-in slide-in-from-left-4 duration-500">
+                    <label className="text-[11px] font-bold text-slate-200 uppercase tracking-widest flex items-center gap-2 justify-start">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.85)]" />
+                      <span>{t("products.game.zoneId")}</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        ref={zoneInputRef}
+                        type="text"
+                        value={zoneId}
+                        onChange={(e) => {
+                          setZoneId(e.target.value);
+                          setCustomerName("");
+                          setErrorMsg("");
+                          if (e.target.value.length >= 4) scrollToNext(step3Ref);
+                        }}
+                        placeholder="1234"
+                        className="w-full bg-[#041022]/90 border border-sky-400/40 hover:border-sky-400/65 focus:border-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.28),inset_0_0_12px_rgba(14,165,233,0.12)] py-3 px-4 sm:py-3.5 sm:px-5 rounded-xl sm:rounded-2xl outline-none text-sm sm:text-[15px] font-semibold text-white transition-all placeholder:text-slate-400/80"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+              {/* CHIP RIWAYAT UI */}
+              {historyList.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 mt-3 sm:mt-4 pt-3 border-t border-sky-400/15 animate-in fade-in">
+                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mr-1">{t("products.common.lastUsed")}</span>
+                  {historyList.map(h => {
+                    const [hAcc, hZone] = h.split('|');
                     return (
                       <button
-                        key={opt.id}
-                        disabled={!isEnabled}
-                        onClick={() => { setSelectedItemId(opt.id); scrollToNext(step2Ref); }}
-                        className="relative group h-auto sm:min-h-48 w-full text-left animate-in fade-in zoom-in cursor-pointer"
+                        key={h}
+                        type="button"
+                        onClick={() => {
+                          setAccId(hAcc);
+                          if (hZone) setZoneId(hZone);
+                          setCustomerName("");
+                          setErrorMsg("");
+                        }}
+                        className="bg-[#061630]/90 hover:bg-sky-500/20 text-slate-300 hover:text-cyan-200 px-2.5 py-1 rounded-lg text-[10px] font-bold transition-colors border border-sky-400/25 hover:border-cyan-300/60 shadow-sm cursor-pointer"
                       >
-                    {discountPersen > 0 && (
-                          <div className="absolute -top-2 -left-1 sm:-top-4 sm:-left-2 z-20 animate-bounce duration-1000">
-                             <div className="bg-[#FFC107] text-[#D32F2F] px-2 py-0.5 sm:px-3 sm:py-1 rounded-md sm:rounded-lg border-2 border-white shadow-md sm:shadow-lg relative top-0 active:top-0.5 transition-all">
-                                <div className="absolute inset-0 border-b-2 sm:border-b-4 border-[#FF8F00] rounded-md sm:rounded-lg pointer-events-none"></div>
-                                <div className="relative z-10 flex flex-col items-center leading-none pb-0.5 sm:pb-1">
-                                   <span className="font-black text-xs sm:text-lg">{discountPersen}%</span>
-                                   <span className="text-[6px] sm:text-[7px] font-black uppercase tracking-tighter">OFF</span>
-                                </div>
-                             </div>
-                             <div className="absolute -bottom-1.5 sm:-bottom-2 left-1/2 -translate-x-1/2 w-5 sm:w-8 h-1 bg-black/20 blur-sm rounded-full"></div>
-                          </div>
-                        )}
-
-                        {/* Rounded kartu nominal diturunkan ke 2xl agar sudutnya lebih tegas tapi tetap halus */}
-<div className={`relative w-full h-full rounded-2xl overflow-hidden border-2 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-xl ${
-                          !isEnabled
-                            ? 'opacity-50 cursor-not-allowed border-slate-200 bg-slate-50 grayscale'
-                            : selectedItemId === opt.id
-                              ? 'border-[#00796B] bg-[#E0F2F1]/60 ring-4 ring-[#00796B]/10 transform scale-[1.02] shadow-teal-900/10'
-                              : 'border-[#E0F2F1] bg-white hover:border-[#80CBC4] hover:shadow-teal-100'
-                        }`}>
-
-<div className={`relative h-7 sm:h-10 w-full flex items-center justify-center px-3 overflow-hidden transition-colors ${
-    selectedItemId === opt.id ? 'bg-[#B2DFDB]' : 'bg-[#dddfde]'
-}`}>
-                               <span className="text-slate-400/50 font-black text-[8px] sm:text-[10px] uppercase tracking-wider absolute z-0 text-center leading-tight">
-                                  {product.name}
-                               </span>
-                               {isEnabled && promoLabel && (
-                                 <div className="absolute right-2 top-1/2 -translate-y-1/2 bg-[#FFC107] text-slate-900 px-3 py-0.5 rounded-full shadow-sm border border-white/50 transform rotate-3 z-10">
-                                   <span className="font-black text-[8px] uppercase italic tracking-wider">{promoLabel}</span>
-                                 </div>
-                               )}
-                            </div>
-
-                        {/* pt-4 untuk menurunkan teks dari header, pb-6 untuk menjaga jarak dengan badge instan [cite: 2026-03-09] */}
-                        <div className="px-1 sm:px-3 pt-4 pb-6 sm:pt-4 sm:pb-8 flex flex-col items-center justify-start sm:justify-center text-center flex-1 relative overflow-hidden">
-                               <h3 className={`font-black text-[8px] sm:text-[14px] leading-tight tracking-tight wrap-break-words w-full transition-colors ${
-                                   selectedItemId === opt.id ? 'text-[#004D40]' : 'text-slate-800'
-                               }`}>
-                                 {cleanLabel}
-                               </h3>
-
-                               {/* Badge INSTAN dengan pembungkus putih di pojok kanan bawah [cite: 2026-03-09] */}
-                               <div className="absolute bottom-1 right-1 bg-white/90 backdrop-blur-sm px-1.5 py-0.5 rounded-md border border-slate-100 shadow-sm flex items-center gap-1 scale-95 sm:scale-110 origin-bottom-right">
-                                 <Zap size={10} className="text-[#00796B] fill-[#00796B]" />
-                                 <div className="flex flex-col items-start leading-[0.7]">
-                                   <span className="text-[#00796B] text-[5px] font-bold uppercase tracking-tighter">{t("products.common.process")}</span>
-                                   <span className="text-[#00796B] text-[7px] font-black italic uppercase tracking-tighter">{t("products.common.instant")}</span>
-                                 </div>
-                               </div>
-                            </div>
-
-                    <div className={`px-1.5 sm:px-3 py-1.5 sm:py-3 border-t flex flex-col gap-1 sm:gap-2 transition-colors ${
-                                selectedItemId === opt.id ? 'bg-[#cbf0ea] border-[#00796B]/20' : 'bg-[#cbf0ea] border-[#E0F2F1]'
-                            }`}>
-                                <div className="flex flex-col w-full">
-                                   <div className="flex justify-between items-center mb-0.5">
-                                      <span className="text-slate-400 font-bold text-[7px] sm:text-[10px]">{t("products.common.price")}</span>
-                                      {discountPersen > 0 && (
-                                         <span className="text-[#D32F2F] font-bold text-[7px] sm:text-[10px] line-through decoration-[#D32F2F]/60">
-                                            {formatRupiah(hargaAsli)}
-                                         </span>
-                                      )}
-                                   </div>
-                                   <span className={`font-black text-[8px] sm:text-[14px] leading-none tracking-tight text-left transition-colors ${
-                                       selectedItemId === opt.id ? 'text-[#00796B]' : 'text-[#00695C]'
-                                   }`}>
-                                      {formatRupiah(hargaSetelahDiskon)}
-                                   </span>
-                                </div>
-
-                                {/* Container Kapsul: py-1 px-1.5 gap-1 (mobile), normal di desktop */}
-                                <div className="bg-[#B2DFDB]/60 rounded-xl py-1 px-1.5 sm:py-1.5 sm:px-2 flex items-center justify-center gap-1 sm:gap-2 w-full border border-[#00796B]/10 shadow-sm">
-
-                                   {/* Kontainer Ikon Zap: w-3 h-3 (mobile), w-4 h-4 (desktop) */}
-                                   <div className="bg-[#FFC107] w-3 h-3 sm:w-4 sm:h-4 rounded-full flex items-center justify-center shadow-sm shrink-0">
-                                      <Zap className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-slate-900 fill-current" />
-                                   </div>
-
-                                   {/* Kontainer Teks: gap-0.5 (mobile), gap-1 (desktop) */}
-                                   <div className="flex items-center gap-0.5 sm:gap-1 leading-none overflow-hidden">
-
-                                      {/* Teks Nilai: text-[8px] (mobile), text-[10px] (desktop) */}
-                                      <span className="text-[#025f54] font-bold text-[8px] sm:text-[10px] truncate" suppressHydrationWarning>
-                                        {isMounted ? `+${itemCashback.toLocaleString('id-ID')}` : ""}
-                                      </span>
-
-                                      {/* Teks Logo DaPay: text-[8px] (mobile), text-[10px] (desktop) */}
-                                      <span className="font-black text-[8px] sm:text-[10px] italic shrink-0">
-                                        <span className="text-[#F57F17]">Da</span><span className="text-blue-600">Pay</span>
-                                      </span>
-                                   </div>
-                                </div>
-                            </div>
-                        </div>
+                        {hZone ? `${hAcc} (${hZone})` : hAcc}
                       </button>
                     );
                   })}
                 </div>
-
-                {filteredItems.length === 0 && (
-                  <div className="col-span-full py-12 flex flex-col items-center justify-center text-center bg-[#F5FBFA] rounded-[2.5rem] border-2 border-dashed border-[#B2DFDB] animate-in fade-in zoom-in duration-500 mb-6">
-                    <div className="bg-[#E0F2F1] p-5 rounded-full mb-4 shadow-sm">
-                      <Info className="text-[#00796B]" size={40} />
-                    </div>
-                    <h3 className="text-[#004D40] font-black text-lg uppercase italic leading-none">{t("products.common.stockRefreshingTitle")}</h3>
-                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2 max-w-62.5 leading-relaxed text-center">
-                      {t("products.common.stockRefreshing")}
-                    </p>
-                  </div>
-                )}
-
-                {!showAllItems && filteredItems.length > 8 && (
-<button
-  onClick={() => setShowAllItems(true)}
-  className="w-full py-3 sm:py-4 bg-[#F5FBFA] hover:bg-[#004D40] border-2 border-dashed border-[#B2DFDB] hover:border-[#004D40] rounded-3xl transition-all duration-300 group shadow-sm mt-1! sm:mt-4! cursor-pointer"
->
-                    <div className="flex items-center justify-center">
-                      <span className="font-black text-[11px] capitalize tracking-normal text-[#00796B] group-hover:text-white transition-colors">
-                        {t("products.common.viewMoreNominals", { count: filteredItems.length - 8 })}
-                      </span>
-                      <ChevronRight size={16} className="text-[#4DB6AC] group-hover:text-white group-hover:translate-x-1 transition-all" />
-                    </div>
-                  </button>
-                )}
-              </div>
-            </section>
-
-            {/* STEP 2: DETAIL AKUN */}
-            <section ref={step2Ref} className="bg-white rounded-2xl sm:rounded-3xl shadow-md hover:shadow-lg transition-shadow duration-300 border border-[#B2DFDB]/40 overflow-hidden relative">
-{/* Header Step 2 Ribbon Design persis seperti gambar [cite: 2026-03-09] */}
-              <div className="flex items-stretch border-b border-[#E0F2F1] bg-[#F5FBFA]">
-                <div className="bg-[#00695C] w-8 sm:w-10 flex items-center justify-center text-white font-black text-base sm:text-lg shrink-0 shadow-[2px_0_10px_rgba(0,0,0,0.1)] z-10">
-                  2
-                </div>
-                <div className="py-2 px-3 sm:py-2.5 sm:px-4 flex flex-1 items-center justify-between">
-                  <div className="flex flex-col justify-center">
-                    <h2 className="font-black text-sm sm:text-base tracking-tight text-slate-800 leading-none">{t("products.common.enterAccountDetails")}</h2>
-                    <p className="text-[9px] sm:text-[10px] font-medium text-slate-500 tracking-wide mt-1 lowercase first-letter:uppercase">{t("products.common.accountDataMustBeCorrect")}</p>
-                  </div>
-                  {/* Tombol panduan */}
-                  <button className="hidden sm:flex items-center gap-1 bg-[#E0F2F1] text-[#00695C] px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest hover:bg-[#B2DFDB] transition-all border border-[#B2DFDB]">
-                    <Info size={12} /> {t("products.common.guide")}
-                  </button>
-                </div>
-              </div>
-
-<div className="p-4 sm:p-8">
-  {/* Gap diubah jadi 1 untuk HP agar rapat, dan 6 untuk desktop */}
-  <div className="flex flex-col md:flex-row gap-0 md:gap-6">
-
-<div className="flex-1 space-y-3">
-<label className="text-[11px] font-black text-slate-500 uppercase tracking-widest flex items-center gap-2 mb-2 justify-start">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#00796B]" />
-                      <span>{getDynamicLabel()}</span>
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="text"
-                        value={accId}
-                        onChange={(e) => { setAccId(e.target.value); setCustomerName(""); setErrorMsg(""); }}
-                        placeholder={t("products.game.enterUid", { label: getDynamicLabel() })}
-                        className="w-full bg-[#F5FBFA] border-2 border-[#E0F2F1] focus:border-[#00796B] focus:bg-white py-2.5 px-4 sm:py-3 sm:px-5 rounded-xl outline-none text-sm sm:text-base font-bold text-slate-700 transition-all placeholder:text-slate-400"
-                      />
-                    </div>
-                    {customerName && (
-                      <p className="text-[10px] font-black text-emerald-600 bg-emerald-50 p-2 rounded-lg animate-in zoom-in uppercase">
-                        👤 {t("products.game.nicknameLabel")}: {customerName}
-                      </p>
-                    )}
-                    {errorMsg && (
-                      <p className={`text-[10px] font-black italic ${errorMsg.includes('antrean') || errorMsg.includes('Pending') ? 'text-blue-500' : 'text-rose-500'}`}>
-                        {errorMsg.includes('antrean') || errorMsg.includes('Pending') ? t("products.game.securingPath") : t("products.game.idNotFoundServerBusy")}
-                      </p>
-                    )}
-                  </div>
-
-                  {isMLBB && (
-                    <div className="w-full md:w-1/3 space-y-3 animate-in fade-in slide-in-from-left-4 duration-500">
-                      <label className="text-[11px] font-black text-slate-500 uppercase tracking-widest flex items-center gap-2 mb-2 justify-start">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#00796B]" />
-                        <span>{t("products.game.zoneId")}</span>
-                      </label>
-                      <div className="relative">
-                        <input
-                            type="text"
-                            value={zoneId}
-                            onChange={(e) => {
-                              setZoneId(e.target.value);
-                              setCustomerName("");
-                              setErrorMsg("");
-                              if(e.target.value.length >= 4) scrollToNext(step3Ref);
-                            }}
-                            placeholder="1234"
-                            className="w-full bg-[#F5FBFA] border-2 border-[#E0F2F1] focus:border-[#00796B] focus:bg-white py-2.5 px-4 sm:py-3 sm:px-5 rounded-xl outline-none text-sm sm:text-base font-bold text-slate-700 transition-all placeholder:text-slate-400"
-                        />
-                      </div>
-                    </div>
-                  )}
-                </div>
-                {/* 💡 CHIP RIWAYAT UI */}
-                {historyList.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5 mt-2 sm:mt-4 pt-2 border-t border-slate-100 animate-in fade-in">
-                    <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mr-1">{t("products.common.lastUsed")}</span>
-                    {historyList.map(h => {
-                      const [hAcc, hZone] = h.split('|');
-                      return (
-                        <button
-                          key={h}
-                          onClick={() => {
-                            setAccId(hAcc);
-                            if (hZone) setZoneId(hZone);
-                            setCustomerName("");
-                            setErrorMsg("");
-                          }}
-                          className="bg-slate-50 hover:bg-teal-50 text-slate-500 hover:text-teal-700 px-2.5 py-1 rounded-md text-[10px] font-bold transition-colors border border-slate-200 hover:border-teal-200 shadow-sm"
-                        >
-                          {hZone ? `${hAcc} (${hZone})` : hAcc}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </section>
+              )}
+            </DaPayCyberFrame>
 
             {/* STEP 3: METODE PEMBAYARAN */}
             <PaymentSection
@@ -970,6 +944,7 @@ export default function InterfaceGame(props: InterfaceGameProps) {
           isChecking={false}
           isLoading={isLoading}
           onPreCheckout={onPreCheckout}
+          onIncompleteClick={handleIncompleteAction}
         />
 
         {/* MODAL KONFIRMASI */}

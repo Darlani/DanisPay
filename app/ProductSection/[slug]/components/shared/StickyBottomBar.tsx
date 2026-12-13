@@ -1,4 +1,4 @@
-﻿// @/app/ProductSection/[slug]/components/shared/StickyBottomBar.tsx
+// @/app/ProductSection/[slug]/components/shared/StickyBottomBar.tsx
 "use client";
 
 import { Zap, Loader2 } from "lucide-react";
@@ -19,8 +19,9 @@ interface StickyProps {
   isMounted: boolean;
   onCheckInquiry?: () => Promise<boolean>;
   isChecking?: boolean;
-  isLoading?: boolean; 
+  isLoading?: boolean;
   onPreCheckout?: () => Promise<void>;
+  onIncompleteClick?: () => void;
 }
 
 export default function StickyBottomBar(props: StickyProps) {
@@ -28,17 +29,16 @@ export default function StickyBottomBar(props: StickyProps) {
   const {
     selectedItemId, selectedItem, totalPrice, formatRupiah, isReadyToCheckout,
     setIsModalOpen, nominalHemat, usedCoinsAmount, estimasiCashback,
-    currentUser, memberType, isMounted, onCheckInquiry, isChecking, isLoading, onPreCheckout
+    currentUser, memberType, isMounted, onCheckInquiry, isChecking, isLoading, onPreCheckout,
+    onIncompleteClick,
   } = props;
 
   const handleBuyClick = async () => {
-    // 1. Jika ada fungsi cek ID (Inquiry), jalankan dulu
     if (onCheckInquiry) {
       const isValid = await onCheckInquiry();
-      if (!isValid) return; // Berhenti jika ID salah
+      if (!isValid) return;
     }
 
-    // 2. Jalankan Pre-Checkout (Minta kode unik ke backend)
     if (onPreCheckout) {
       await onPreCheckout();
     } else {
@@ -48,52 +48,66 @@ export default function StickyBottomBar(props: StickyProps) {
 
   if (!selectedItemId || !selectedItem) return null;
 
+  const DaPayWordmark = () => (
+    <span className="font-black italic ml-1">
+      <span className="text-amber-400">Da</span>
+      <span className="text-cyan-300">Pay</span>
+    </span>
+  );
+
+  const CashbackBox = ({ text, amount }: { text: string; amount: number }) => (
+    <div className="flex items-center bg-[#061c3d]/90 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl sm:rounded-full border border-sky-400/35 shadow-[0_0_10px_rgba(14,165,233,0.16)] animate-in zoom-in max-w-full min-w-0">
+      <div className="bg-amber-400 rounded-full p-0.5 mr-1.5 sm:mr-2 shadow-[0_0_6px_rgba(251,191,36,0.5)] shrink-0">
+        <Zap size={8} className="text-[#041022] fill-current sm:w-2.5 sm:h-2.5" />
+      </div>
+      <span className="text-cyan-100 font-bold text-[clamp(8px,2.4cqw,11px)] leading-tight flex flex-wrap items-center gap-x-1 min-w-0" suppressHydrationWarning>
+        <span>{text}</span>
+        <span>{formatRupiah(amount)}</span>
+        <DaPayWordmark />
+      </span>
+    </div>
+  );
+
+  const DiskonKoinDisplay = () => (
+    <>
+      {usedCoinsAmount > 0 && (
+        <div className="flex flex-col items-center border-r border-sky-400/20 pr-2 sm:pr-3 mr-1 sm:mr-2 shrink min-w-0 animate-in zoom-in">
+          <span className="text-amber-400 font-black text-[clamp(7.5px,2cqw,9.5px)] uppercase mb-0.5 leading-none flex items-center gap-0.5 sm:gap-1 whitespace-nowrap">
+            <Zap size={8} className="fill-current sm:w-2.5 sm:h-2.5 shrink-0" /> {t("products.common.useCoins")}
+          </span>
+          <span className="text-amber-300 font-black text-[clamp(9px,2.5cqw,13px)] leading-none whitespace-nowrap" suppressHydrationWarning>
+            -{formatRupiah(usedCoinsAmount)}
+          </span>
+        </div>
+      )}
+      {nominalHemat > 0 && (
+        <div className="flex flex-col items-center border-r border-sky-400/20 pr-2 sm:pr-3 mr-1 sm:mr-2 shrink min-w-0 animate-in zoom-in">
+          <span className="text-cyan-400 font-black text-[clamp(7.5px,2cqw,9.5px)] uppercase mb-0.5 leading-none whitespace-nowrap">
+            {t("products.common.youSave")}
+          </span>
+          <span className="text-cyan-200 font-black text-[clamp(9px,2.5cqw,13px)] leading-none whitespace-nowrap" suppressHydrationWarning>
+            {formatRupiah(nominalHemat)}
+          </span>
+        </div>
+      )}
+    </>
+  );
+
   const renderContent = () => {
     if (!isMounted) return null;
 
-    const DaPayText = () => (
-      <span className="font-black italic ml-1">
-        <span className="text-[#FFC107]">Da</span><span className="text-[#2962FF]">Pay</span>
-      </span>
-    );
-
-// Font dan Padding dikecilkan drastis khusus untuk mobile [cite: 2026-03-09]
-    const CashbackBox = ({ text, amount }: { text: string, amount: number }) => (
-      <div className="flex items-center bg-emerald-50 px-1.5 sm:px-3 py-0.5 sm:py-1.5 rounded-lg sm:rounded-2xl border border-emerald-200 shadow-sm animate-in zoom-in shrink-0">
-        <div className="bg-emerald-500 rounded-full p-0.5 mr-1 sm:mr-2 shadow-sm">
-          <Zap size={6} className="text-white fill-current sm:w-2.5 sm:h-2.5" />
-        </div>
-        <span className="text-emerald-800 font-bold text-[6px] sm:text-[10px] flex items-center" suppressHydrationWarning>
-          {text} {formatRupiah(amount)} <DaPayText />
-        </span>
-      </div>
-    );
-
-    const DiskonKoinDisplay = () => (
-      <>
-        {usedCoinsAmount > 0 && (
-          <div className="flex flex-col items-center border-r border-slate-300 pr-1.5 sm:pr-3 mr-1.5 sm:mr-3 shrink-0 animate-in zoom-in">
-            <span className="text-amber-500 font-black text-[6px] sm:text-[9px] uppercase mb-0.5 sm:mb-1 leading-none flex items-center gap-0.5 sm:gap-1">
-               <Zap size={6} className="fill-current sm:w-2.5 sm:h-2.5"/> {t("products.common.useCoins")}
-            </span>
-            <span className="text-amber-600 font-black text-[8px] sm:text-sm leading-none" suppressHydrationWarning>-{formatRupiah(usedCoinsAmount)}</span>
-          </div>
-        )}
-        {nominalHemat > 0 && (
-          <div className="flex flex-col items-center border-r border-slate-300 pr-1.5 sm:pr-3 mr-1.5 sm:mr-3 shrink-0 animate-in zoom-in">
-            <span className="text-emerald-600 font-black text-[6px] sm:text-[9px] uppercase mb-0.5 sm:mb-1 leading-none">{t("products.common.youSave")}</span>
-            <span className="text-emerald-700 font-black text-[8px] sm:text-sm leading-none" suppressHydrationWarning>{formatRupiah(nominalHemat)}</span>
-          </div>
-        )}
-      </>
-    );
-
     if (!currentUser) {
       return (
-        <div className="flex items-center animate-in fade-in overflow-x-auto hide-scrollbar w-full">
+        <div className="flex flex-wrap items-center justify-end md:justify-center gap-y-1 animate-in fade-in w-full min-w-0">
           <DiskonKoinDisplay />
-          <div className="flex flex-col items-center gap-0.5 sm:gap-1 shrink-0">
-            <button onClick={() => window.location.href = "/login"} className="text-[#2962FF] font-black text-[7px] sm:text-[11px] uppercase hover:underline leading-none">{t("products.common.loginNow")}</button>
+          <div className="flex flex-col items-end md:items-center gap-1 min-w-0 max-w-full">
+            <button
+              type="button"
+              onClick={() => { window.location.href = "/login"; }}
+              className="text-cyan-300 font-bold text-[clamp(8px,2.3cqw,11px)] uppercase tracking-wider hover:text-cyan-200 hover:underline leading-none cursor-pointer whitespace-nowrap"
+            >
+              {t("products.common.loginNow")}
+            </button>
             <CashbackBox text={t("products.financial.getCashback")} amount={estimasiCashback} />
           </div>
         </div>
@@ -102,14 +116,24 @@ export default function StickyBottomBar(props: StickyProps) {
 
     if (memberType !== "Special") {
       return (
-        <div className="flex items-center animate-in fade-in overflow-x-auto hide-scrollbar w-full">
+        <div className="flex flex-wrap items-center justify-end md:justify-center gap-y-1 animate-in fade-in w-full min-w-0">
           <DiskonKoinDisplay />
-          <div className="hidden sm:flex flex-col items-start min-w-fit shrink-0 mr-3">
-            <span className="text-blue-600 font-black text-[10px] uppercase leading-none">{t("products.common.affiliateMember")}</span>
-            <span className="text-slate-400 font-medium text-[8px] italic leading-tight">{t("products.common.checkCommission")}</span>
+          <div className="hidden lg:flex flex-col items-start min-w-fit shrink-0 mr-3">
+            <span className="text-cyan-300 font-black text-[10px] uppercase leading-none">
+              {t("products.common.affiliateMember")}
+            </span>
+            <span className="text-slate-400 font-medium text-[9px] italic leading-tight mt-0.5">
+              {t("products.common.checkCommission")}
+            </span>
           </div>
-          <button onClick={() => window.location.href = "/dashboard/user"} className="flex flex-col items-center gap-0.5 sm:gap-1 active:scale-95 transition-transform shrink-0">
-            <span className="text-amber-600 font-black text-[6px] sm:text-[10px] uppercase leading-none">{t("products.common.upgradeMember")}</span>
+          <button
+            type="button"
+            onClick={() => { window.location.href = "/dashboard/user"; }}
+            className="flex flex-col items-end md:items-center gap-1 active:scale-95 transition-transform min-w-0 max-w-full cursor-pointer"
+          >
+            <span className="text-amber-300 font-black text-[clamp(7.5px,2.2cqw,10px)] uppercase leading-none whitespace-nowrap">
+              {t("products.common.upgradeMember")}
+            </span>
             <CashbackBox text={t("products.financial.cashback")} amount={estimasiCashback} />
           </button>
         </div>
@@ -117,67 +141,101 @@ export default function StickyBottomBar(props: StickyProps) {
     }
 
     return (
-      <div className="flex items-center animate-in zoom-in overflow-x-auto hide-scrollbar w-full">
+      <div className="flex flex-wrap items-center justify-end md:justify-center gap-y-1 animate-in zoom-in w-full min-w-0">
         <DiskonKoinDisplay />
-        <div className="flex flex-col items-center leading-none shrink-0">
-          <span className="text-emerald-600 font-black text-[6px] sm:text-[11px] uppercase italic tracking-widest mb-0.5 sm:mb-1">{t("products.common.congrats")}</span>
+        <div className="flex flex-col items-end md:items-center leading-none min-w-0 max-w-full">
+          <span className="text-cyan-300 font-black text-[clamp(8px,2.3cqw,11px)] uppercase italic tracking-widest mb-1 whitespace-nowrap">
+            {t("products.common.congrats")}
+          </span>
           <CashbackBox text={t("products.financial.getCashback")} amount={estimasiCashback} />
         </div>
       </div>
     );
   };
 
+  const canSubmit = isReadyToCheckout && !isChecking && !isLoading;
+  const canGuideIncomplete = !isReadyToCheckout && !isChecking && !isLoading && Boolean(onIncompleteClick);
+
   return (
     <div className="sticky bottom-20 sm:bottom-4 z-40 w-full flex justify-center pointer-events-none mt-10 mb-4 animate-in slide-in-from-bottom-10 duration-500">
-      {/* Ubah layout jadi flex-col di HP, dan flex-row di Desktop (sm:flex-row) [cite: 2026-03-09] */}
-      <div className="pointer-events-auto w-[96%] max-w-5xl bg-[#D6EBE7] border-2 border-white shadow-[0_10px_40px_rgba(0,0,0,0.2)] rounded-3xl p-2.5 sm:p-2 sm:pr-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-2 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-1/2 bg-linear-to-b from-white/60 to-transparent pointer-events-none"></div>
-        
-        {/* ========================================= */}
-        {/* BAGIAN ATAS (Mobile) / KIRI & TENGAH (Desktop) */}
-        {/* ========================================= */}
-        <div className="flex w-full sm:w-auto flex-1 items-center justify-between gap-2 relative z-10">
-          
+      <div className="@container pointer-events-auto w-[96%] max-w-5xl bg-[linear-gradient(180deg,rgba(8,23,47,0.96)_0%,rgba(4,12,28,0.97)_100%)] backdrop-blur-xl border border-sky-400/45 shadow-[0_14px_45px_rgba(2,10,24,0.85),0_0_24px_rgba(14,165,233,0.2)] rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 md:pl-4 md:pr-3 flex flex-col md:flex-row items-center justify-between gap-2.5 md:gap-3 relative overflow-hidden">
+        {/* Specular top cyan hairline glow matching DaPay cyber panels */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-px left-10 right-10 h-px bg-linear-to-r from-transparent via-cyan-300/90 to-transparent"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-px left-8 w-24 h-px bg-linear-to-r from-amber-400/80 via-amber-300/60 to-transparent"
+        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-cyan-400/8 to-transparent" />
+
+        {/* BAGIAN ATAS (Mobile/Zoom) / KIRI & TENGAH (Desktop) */}
+        <div className="flex w-full md:w-auto flex-1 items-center justify-between gap-2 sm:gap-3 relative z-10 min-w-0">
           {/* HARGA & INFO */}
-          <div className="flex items-center gap-2 sm:gap-3 sm:pl-3 shrink-0 min-w-0">
-            <div className="w-12 h-12 relative hidden sm:flex items-center justify-center shrink-0 drop-shadow-md">
-              <div className="absolute inset-0 bg-linear-to-tr from-[#B8860B] via-[#FFD700] to-[#FFFACD] rounded-full border-2 border-[#DAA520]"></div>
-              <div className="relative z-10 flex flex-col items-center justify-center leading-none scale-90">
-                <Zap size={14} className="text-[#B8860B] fill-current" />
-                <span className="font-black text-[9px] italic flex flex-col items-center">
-                  <span className="text-[#FFC107] -mb-1">Da</span><span className="text-[#2962FF]">Pay</span>
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink">
+            <div className="w-10 h-10 lg:w-11 lg:h-11 relative hidden md:flex items-center justify-center shrink-0 rounded-full bg-[linear-gradient(145deg,#081d3e_0%,#030d1e_100%)] border-2 border-amber-400/80 shadow-[0_0_16px_rgba(251,191,36,0.3),inset_0_1px_4px_rgba(56,189,248,0.25)]">
+              <div className="flex flex-col items-center justify-center leading-none">
+                <Zap size={13} className="text-amber-400 fill-amber-400 mb-0.5" />
+                <span className="font-black text-[8px] italic tracking-tight">
+                  <span className="text-amber-300">Da</span>
+                  <span className="text-cyan-300">Pay</span>
                 </span>
               </div>
             </div>
-            
+
             <div className="flex flex-col min-w-0">
-              <span className="text-slate-500 font-bold text-[7px] sm:text-[10px] uppercase mb-0.5">{t("products.financial.totalPayment")}</span>
-              <span className="text-[#00796B] font-black text-[14px] sm:text-2xl leading-none truncate" suppressHydrationWarning>
+              <span className="text-slate-300/90 font-bold text-[clamp(8px,2.2cqw,10px)] uppercase tracking-wider mb-0.5 whitespace-nowrap">
+                {t("products.financial.totalPayment")}
+              </span>
+              <span
+                className="text-cyan-300 font-black text-[clamp(13px,4cqw,22px)] leading-none whitespace-nowrap drop-shadow-[0_0_10px_rgba(34,211,238,0.25)]"
+                suppressHydrationWarning
+              >
                 {isMounted ? formatRupiah(totalPrice) : "..."}
               </span>
-              <span className="text-slate-500 font-medium text-[7px] sm:text-[10px] mt-0.5 truncate w-32 sm:w-40">{selectedItem.label}</span>
+              <span className="text-slate-400 font-medium text-[clamp(8.5px,2.3cqw,10.5px)] mt-0.5 truncate max-w-[38cqw] md:max-w-48">
+                {selectedItem.label}
+              </span>
             </div>
           </div>
 
           {/* KONTEN TENGAH (Cashback/Koin/Affiliasi) */}
-          <div className="flex justify-end sm:justify-center items-center overflow-hidden min-w-0">
+          <div className="flex justify-end md:justify-center items-center min-w-0 shrink">
             {renderContent()}
           </div>
         </div>
 
-        {/* ========================================= */}
-        {/* BAGIAN BAWAH (Mobile) / KANAN (Desktop) */}
-        {/* ========================================= */}
-      <button 
-        disabled={!isReadyToCheckout || isChecking || isLoading}
-        onClick={handleBuyClick}
-        className={`w-full sm:w-auto px-4 sm:px-10 py-2.5 sm:py-4 rounded-[14px] sm:rounded-[20px] border-b-4 shadow-xl flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 shrink-0 transition-all ${(!isReadyToCheckout || isChecking || isLoading) ? 'bg-slate-400 border-slate-600 text-slate-200 cursor-not-allowed' : 'bg-[#2962FF] border-[#0039CB] text-white hover:bg-[#1E40FF] active:scale-95 cursor-pointer'}`}
+        {/* TOMBOL AKSI CTA */}
+        <button
+          type="button"
+          disabled={!canSubmit && !canGuideIncomplete}
+          onClick={() => {
+            if (canSubmit) {
+              void handleBuyClick();
+            } else if (canGuideIncomplete && onIncompleteClick) {
+              onIncompleteClick();
+            }
+          }}
+          className={`relative z-10 w-full md:w-auto px-5 md:px-7 lg:px-9 py-2.5 md:py-3.5 rounded-full border flex items-center justify-center gap-2 shrink-0 transition-all duration-200 ${
+            canSubmit
+              ? "bg-[linear-gradient(180deg,#027bff_0%,#0052ef_55%,#0042c7_100%)] hover:brightness-110 border-[#00e5ff] text-white shadow-[0_0_20px_rgba(0,229,255,0.48),inset_0_1px_1px_rgba(186,230,253,0.45)] active:scale-95 cursor-pointer"
+              : canGuideIncomplete
+              ? "bg-[#05142b]/95 border-sky-400/35 text-slate-200 hover:border-cyan-400/75 hover:bg-[#081d3d] hover:text-white active:scale-95 cursor-pointer"
+              : "bg-[#05142b]/90 border-sky-400/20 text-slate-400 cursor-not-allowed"
+          }`}
         >
-          <span className="font-black text-[11px] sm:text-sm italic uppercase">
-            {isChecking ? t("products.order.checkingId") : isLoading ? t("products.order.processing") : isReadyToCheckout ? t("products.order.buyNow") : t("products.order.completeData")}
+          <span className="font-black text-[clamp(11px,2.8cqw,14px)] uppercase tracking-wide whitespace-nowrap">
+            {isChecking
+              ? t("products.order.checkingId")
+              : isLoading
+              ? t("products.order.processing")
+              : isReadyToCheckout
+              ? t("products.order.buyNow")
+              : t("products.order.completeData")}
           </span>
-          {isReadyToCheckout && !isChecking && !isLoading && <Zap size={12} className="fill-white animate-bounce sm:w-4 sm:h-4" />}
-          {(isChecking || isLoading) && <Loader2 size={12} className="animate-spin sm:w-4 sm:h-4" />}
+          {canSubmit && <Zap size={14} className="fill-white shrink-0" />}
+          {(isChecking || isLoading) && <Loader2 size={14} className="animate-spin sm:w-4 sm:h-4 shrink-0" />}
         </button>
       </div>
     </div>

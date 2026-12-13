@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Mail, Tag } from "lucide-react";
+import DaPayCyberFrame from "@/components/dapay/DaPayCyberFrame";
 import { safeFetch } from '@/utils/apiHelper';
 import { useI18n } from "@/lib/i18n/context";
 
@@ -46,83 +47,95 @@ export default function ContactAndPromoSection(props: ContactAndPromoProps) {
 return (
     <div ref={step4Ref} className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12">
 
-{/* STEP 4: ALAMAT EMAIL (Ukuran Compact/Separuh) */}
-      <section className="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-[#B2DFDB]/40 overflow-hidden relative h-fit">
-        <div className="flex items-stretch border-b border-[#E0F2F1] bg-[#F5FBFA]">
-          <div className="bg-[#00695C] w-8 sm:w-10 flex items-center justify-center text-white font-black text-sm sm:text-base shrink-0 z-10 shadow-[1px_0_5px_rgba(0,0,0,0.1)]">
-            4
-          </div>
-          <div className="py-1.5 px-3 sm:py-2.5 sm:px-4 flex flex-col justify-center">
-            <h2 className="font-black text-xs sm:text-sm tracking-tight text-slate-800 leading-none">{t("products.contact.emailTitle")}</h2>
-            <p className="text-[7px] sm:text-[8px] font-bold text-slate-500 tracking-wide mt-0.5 lowercase first-letter:uppercase">{t("products.contact.emailSubtitle")}</p>
-          </div>
-        </div>
-        <div className="p-3 sm:p-5">
+      {/* STEP 4: ALAMAT EMAIL */}
+      <DaPayCyberFrame
+        variant="step"
+        stepNumber={4}
+        stepTitle={t("products.contact.emailTitle")}
+        stepSubtitle={t("products.contact.emailSubtitle")}
+        stepShowGoldStep
+        stepShowBottomLeftGoldBars
+        stepHeaderCompact
+        className="h-fit"
+        contentClassName="p-3.5 pb-7 sm:p-5 sm:pb-7"
+      >
+        <div className="relative group">
+          <Mail
+            size={15}
+            strokeWidth={2}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 sm:left-3.5 top-1/2 -translate-y-1/2 text-cyan-400/85 group-focus-within:text-cyan-300 transition-colors"
+          />
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={t("products.contact.emailPlaceholder")}
-            className="w-full bg-[#F5FBFA] border-2 border-[#E0F2F1] focus:border-[#00796B] focus:bg-white py-2 px-3 sm:py-2.5 sm:px-4 rounded-lg sm:rounded-xl outline-none font-bold text-xs sm:text-sm text-slate-700 transition-all placeholder:text-slate-400"
+            className="w-full bg-[#041022]/90 border border-sky-400/40 hover:border-sky-400/65 focus:border-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.25),inset_0_0_10px_rgba(14,165,233,0.12)] py-2.5 pl-9 sm:pl-10 pr-3 sm:py-3 sm:pr-4 rounded-xl outline-none font-semibold text-xs sm:text-sm text-white transition-all placeholder:text-slate-400/80"
           />
-          <p className="mt-1.5 ml-1 text-[8px] sm:text-[9px] font-medium text-slate-400 italic leading-tight">
-            {t("products.contact.emailHelper")}
-          </p>
         </div>
-      </section>
+        <p className="mt-2 ml-1 text-[10px] sm:text-[11px] font-medium text-slate-300/90 italic leading-snug wrap-break-word">
+          {t("products.contact.emailHelper")}
+        </p>
+      </DaPayCyberFrame>
 
-      {/* STEP 5: KODE PROMO (Ukuran Compact/Separuh) */}
-      <section className="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-[#B2DFDB]/40 overflow-hidden relative h-fit">
-        <div className="flex items-stretch border-b border-[#E0F2F1] bg-[#F5FBFA]">
-          <div className="bg-[#00695C] w-8 sm:w-10 flex items-center justify-center text-white font-black text-sm sm:text-base shrink-0 z-10 shadow-[1px_0_5px_rgba(0,0,0,0.1)]">
-            5
+      {/* STEP 5: KODE PROMO */}
+      <DaPayCyberFrame
+        variant="step"
+        stepNumber={5}
+        stepTitle={t("products.contact.promoTitle")}
+        stepSubtitle={t("products.contact.promoSubtitle")}
+        stepShowGoldStep
+        stepShowBottomLeftGoldBars
+        stepHeaderCompact
+        className="h-fit"
+        contentClassName="p-3.5 pb-7 sm:p-5 sm:pb-7"
+      >
+        <div className="flex gap-2 min-w-0">
+          <div className="relative flex-1 min-w-0 group">
+            <Tag
+              size={14}
+              strokeWidth={2}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 sm:left-3.5 top-1/2 -translate-y-1/2 text-cyan-400/85 group-focus-within:text-cyan-300 transition-colors"
+            />
+            <input
+              type="text"
+              value={promoCode}
+              onChange={(e) => {
+                setPromoCode(e.target.value.toUpperCase());
+                setIsPromoApplied(false);
+                setIsShake(false);
+              }}
+              placeholder={t("products.contact.promoPlaceholder")}
+              className={`w-full py-2.5 pl-9 sm:pl-10 pr-8 sm:py-3 rounded-xl outline-none font-black text-xs sm:text-sm text-white uppercase tracking-widest transition-all border placeholder:text-slate-400/80 ${
+                isShake
+                  ? "animate-shake border-rose-500 bg-rose-950/30"
+                  : isPromoApplied
+                    ? "border-emerald-400 bg-emerald-950/30 shadow-[0_0_14px_rgba(52,211,153,0.22)]"
+                    : "bg-[#041022]/90 border-sky-400/40 hover:border-sky-400/65 focus:border-cyan-300 focus:shadow-[0_0_16px_rgba(34,211,238,0.25),inset_0_0_10px_rgba(14,165,233,0.12)]"
+              }`}
+            />
+            {isPromoApplied && (
+              <CheckCircle2 size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-400 animate-in zoom-in" />
+            )}
           </div>
-          <div className="py-1.5 px-3 sm:py-2.5 sm:px-4 flex flex-col justify-center">
-            <h2 className="font-black text-xs sm:text-sm tracking-tight text-slate-800 leading-none">{t("products.contact.promoTitle")}</h2>
-            <p className="text-[7px] sm:text-[8px] font-bold text-slate-500 tracking-wide mt-0.5 lowercase first-letter:uppercase">{t("products.contact.promoSubtitle")}</p>
-          </div>
+          <button
+            type="button"
+            onClick={handleApplyPromo}
+            className="bg-[linear-gradient(180deg,#027bff_0%,#0052ef_55%,#0042c7_100%)] hover:brightness-110 border border-[#00e5ff]/85 text-white px-3.5 sm:px-5 rounded-xl font-black text-[10px] sm:text-[11px] uppercase tracking-wider transition-all active:scale-95 shadow-[0_0_14px_rgba(0,229,255,0.4),inset_0_1px_1px_rgba(186,230,253,0.4)] shrink-0 cursor-pointer"
+          >
+            {t("products.contact.applyPromo")}
+          </button>
         </div>
-        <div className="p-3 sm:p-5">
-          <div className="flex gap-2">
-            <div className="relative flex-1">
-              <input
-                type="text"
-                value={promoCode}
-                onChange={(e) => {
-                  setPromoCode(e.target.value.toUpperCase());
-                  setIsPromoApplied(false);
-                  setIsShake(false);
-                }}
-                placeholder={t("products.contact.promoPlaceholder")}
-                className={`w-full py-2 px-3 sm:py-2.5 sm:px-4 rounded-lg sm:rounded-xl outline-none font-black text-xs sm:text-sm text-slate-700 uppercase tracking-widest transition-all border-2 ${
-                  isShake
-                    ? "animate-shake border-rose-500 bg-rose-50"
-                    : isPromoApplied
-                      ? "border-emerald-500 bg-emerald-50"
-                      : "bg-[#F5FBFA] border-[#E0F2F1] focus:border-[#00796B] focus:bg-white"
-                }`}
-              />
-              {isPromoApplied && (
-                <CheckCircle2 size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-600 animate-in zoom-in" />
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={handleApplyPromo}
-              className="bg-[#00796B] text-white px-3 sm:px-5 rounded-lg sm:rounded-xl font-black text-[9px] sm:text-[10px] uppercase hover:bg-[#004D40] transition-all active:scale-95 shadow-md shadow-teal-900/10 shrink-0"
-            >
-              {t("products.contact.applyPromo")}
-            </button>
-          </div>
-          <p className={`mt-1.5 ml-1 text-[8px] sm:text-[9px] font-medium leading-tight ${isShake ? "text-rose-500" : isPromoApplied ? "text-emerald-600" : "text-slate-400"}`}>
-            {isShake
-              ? t("products.contact.promoInvalid")
-              : isPromoApplied
-                ? t("products.contact.promoSuccess")
-                : t("products.contact.promoOptional")}
-          </p>
-        </div>
-      </section>
+        <p className={`mt-2 ml-1 text-[10px] sm:text-[11px] font-medium leading-snug wrap-break-word ${isShake ? "text-rose-400" : isPromoApplied ? "text-emerald-400" : "text-slate-300/90"}`}>
+          {isShake
+            ? t("products.contact.promoInvalid")
+            : isPromoApplied
+              ? t("products.contact.promoSuccess")
+              : t("products.contact.promoOptional")}
+        </p>
+      </DaPayCyberFrame>
 
     </div>
   );

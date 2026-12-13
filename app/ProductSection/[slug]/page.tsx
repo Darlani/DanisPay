@@ -455,22 +455,22 @@ const renderInterface = () => {
   };
 
   return (
-    <div className="flex flex-col w-full bg-[#F8FAFC]">
+    <div className="flex flex-col w-full min-h-screen bg-[#040a16] text-slate-100">
       {isManagementUser && (
         <div className="mx-auto my-4 max-w-5xl w-full px-4 sm:px-6 lg:px-8">
-          <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-900 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-amber-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <ShieldAlert className="h-6 w-6 text-amber-600 flex-shrink-0" />
+              <ShieldAlert className="h-6 w-6 text-amber-400 shrink-0" />
               <div>
-                <p className="font-semibold text-sm">{t("products.common.managementModeDetected", { role: userRole?.toUpperCase() || "" })}</p>
-                <p className="text-xs text-amber-800">
+                <p className="font-semibold text-sm text-amber-200">{t("products.common.managementModeDetected", { role: userRole?.toUpperCase() || "" })}</p>
+                <p className="text-xs text-amber-300/85">
                   {t("products.common.managementModeDesc")}
                 </p>
               </div>
             </div>
             <Link
               href="/admin?tab=test-center"
-              className="inline-flex items-center justify-center rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-amber-700 whitespace-nowrap"
+              className="inline-flex items-center justify-center rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 shadow-sm hover:bg-amber-400 whitespace-nowrap transition-colors"
             >
               {t("products.common.openTestCenter")}
             </Link>

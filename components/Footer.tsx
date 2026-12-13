@@ -349,7 +349,7 @@ export default function Footer() {
                     </div>
 
                     {/* Koin DaPay */}
-                    <div className="bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-amber-500/20 border border-amber-500/40 rounded-lg px-2 py-1 h-7 flex items-center gap-1.5 shadow-xs">
+                    <div className="bg-linear-to-r from-amber-500/20 via-yellow-500/20 to-amber-500/20 border border-amber-500/40 rounded-lg px-2 py-1 h-7 flex items-center gap-1.5 shadow-xs">
                       <DaPayCoin size={18} showShadow={false} className="shrink-0" />
                       <span className="text-[10px] sm:text-[11px] font-bold text-amber-300 tracking-tight whitespace-nowrap">
                         {t("dashboard.overview.coinsTitle")}
@@ -357,7 +357,7 @@ export default function Footer() {
                     </div>
 
                     {/* Saldo DaPay */}
-                    <div className="bg-gradient-to-r from-blue-500/20 via-cyan-500/20 to-blue-500/20 border border-blue-500/40 rounded-lg px-2 py-1 h-7 flex items-center gap-1.5 shadow-xs">
+                    <div className="bg-linear-to-r from-blue-500/20 via-cyan-500/20 to-blue-500/20 border border-blue-500/40 rounded-lg px-2 py-1 h-7 flex items-center gap-1.5 shadow-xs">
                       <Wallet size={12} className="text-cyan-400 shrink-0" />
                       <span className="text-[10px] sm:text-[11px] font-bold text-cyan-300 tracking-tight whitespace-nowrap">
                         {t("footer.dapayBalance")}
