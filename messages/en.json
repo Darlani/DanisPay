@@ -364,6 +364,143 @@
       "inquiryFailed": "ID not found / service disruption.",
       "nicknameLabel": "Nickname"
     },
+    "gameGuide": {
+      "modalTitle": "How to Find {label}",
+      "modalSubtitle": "Guide to locate your {label} in {product}",
+      "exampleFormatLabel": "Example Format",
+      "stepsTitle": "Steps to Find Your ID",
+      "securityNote": "Use copy-paste to avoid typos. DaPay will never ask for your game account password.",
+      "understood": "I Understand",
+      "closeAria": "Close guide",
+      "games": {
+        "mlbb": {
+          "example": "User ID: 123456789 | Zone ID: 1234",
+          "step1": "Open Mobile Legends: Bang Bang and tap your Avatar (Profile Picture) in the top-left corner of the main lobby.",
+          "step2": "Look at the top-right area of your profile screen for numbers formatted like 123456789 (1234).",
+          "step3": "The longer number outside the brackets is your User ID, and the number inside the brackets is your Zone ID."
+        },
+        "hok": {
+          "example": "Player ID (UID): 123456789012345",
+          "step1": "Open Honor of Kings and tap your Profile Avatar in the top-left corner of the main lobby.",
+          "step2": "Go to the Info tab, then tap the Settings (gear) icon in the top-right corner of your profile card.",
+          "step3": "Select UID from the menu and tap copy next to your numerical User ID (UID)."
+        },
+        "wildrift": {
+          "example": "Riot ID: PlayerName#1234",
+          "step1": "Open League of Legends: Wild Rift and tap your Profile icon in the top-left corner of the lobby.",
+          "step2": "Your full Riot ID (Game Name + #Tagline, e.g., PlayerName#1234) is displayed at the top of your profile.",
+          "step3": "Alternatively, log in at account.riotgames.com to view your Riot ID and Tagline."
+        },
+        "freefire": {
+          "example": "Player ID: 1234567890",
+          "step1": "Open Free Fire and go to the main lobby screen.",
+          "step2": "Tap your Profile Banner / Avatar in the top-left corner.",
+          "step3": "Your numeric Player ID is displayed directly below your nickname. Tap the copy icon next to it."
+        },
+        "pubg": {
+          "example": "Character ID: 5123456789",
+          "step1": "Open PUBG Mobile and go to the main lobby screen.",
+          "step2": "Tap your Profile Avatar in the top-right corner (or top-left depending on UI version) to open your Profile.",
+          "step3": "Your numeric Character ID is shown directly under your character name. Tap the copy icon beside it."
+        },
+        "codm": {
+          "example": "Player ID: 6742819201928374",
+          "step1": "Open Call of Duty: Mobile and tap your Profile Avatar in the top-left corner of the main lobby.",
+          "step2": "Go to the Basic tab to view your long numeric Player ID / UID near your username and tap copy.",
+          "step3": "Alternatively, open Settings (gear icon) > Legal and Privacy; your Player ID is listed at the very top."
+        },
+        "fortnite": {
+          "example": "Epic Games ID: a1b2c3d4e5f6...",
+          "step1": "Open Fortnite, open the main menu from your profile icon in the top-right corner, and select Settings (gear icon).",
+          "step2": "Navigate to the Account and Privacy tab to view your Epic Games Account ID.",
+          "step3": "You can also sign in at epicgames.com > Account Information to copy your Epic Games ID."
+        },
+        "valorant": {
+          "example": "Riot ID: PlayerName#NA1",
+          "step1": "Open Valorant on PC and hover over or click your Profile icon in the top-right corner of the lobby.",
+          "step2": "Your full Riot ID consists of your Game Name and Tagline with a hashtag (#), e.g., PlayerName#NA1.",
+          "step3": "Alternatively, sign in at account.riotgames.com where your Riot ID & Tagline appear right at the top."
+        },
+        "pointblank": {
+          "example": "Account ID / Zepetto ID: playerpb123",
+          "step1": "Log in to the official Point Blank website for your region (e.g., pointblank.id) with your Zepetto account.",
+          "step2": "Hover over your account name in the top-right corner and select Info.",
+          "step3": "Your Account ID / Zepetto ID will be displayed on the account info page (distinct from in-game nickname)."
+        },
+        "genshin": {
+          "example": "UID (9 Digits): 801234567",
+          "step1": "Open Genshin Impact and check the permanent 9-digit number in the bottom-right corner of the screen.",
+          "step2": "Or open the Paimon Menu (press Esc on PC / tap the Paimon icon in the top-left on mobile).",
+          "step3": "Your 9-digit UID appears right below your nickname on the profile card (ensure it matches your server)."
+        },
+        "honkai": {
+          "example": "UID (9 Digits): 801234567",
+          "step1": "Open the Honkai game and open the Phone / Profile menu (press Esc on PC or tap the top-left icon on mobile).",
+          "step2": "Your 9-digit UID and current server are displayed right next to your profile name.",
+          "step3": "Tap the copy button next to your UID and paste it into the input field."
+        },
+        "fgo": {
+          "example": "Master ID: 123456789",
+          "step1": "Open Fate/Grand Order and tap My Room from the main menu.",
+          "step2": "Select Master Profile (usually the 6th option on the menu).",
+          "step3": "Your 9-digit Master ID / Friend Code is displayed at the top of the screen with a copy button."
+        },
+        "monopoly": {
+          "example": "User ID: 123456789",
+          "step1": "Open Monopoly GO on your device.",
+          "step2": "Tap the three-dash menu button (☰) in the top-right corner, then select Settings at the bottom.",
+          "step3": "Scroll to the bottom of the Settings screen to view and copy your numeric User ID."
+        },
+        "coinmaster": {
+          "example": "Player ID / Connected Facebook Account",
+          "step1": "Open the Facebook account connected to your Coin Master game via a browser or app.",
+          "step2": "Go to Settings & Privacy > Settings > Apps and Websites > Logged in with Facebook.",
+          "step3": "Select Coin Master to view your linked app / Player ID."
+        },
+        "candycrush": {
+          "example": "User ID: 1234567890",
+          "step1": "Open Candy Crush Saga and tap the Gear icon (Settings) on the main screen.",
+          "step2": "Select General, then open Account and Help; your User ID is displayed near the top.",
+          "step3": "Alternatively, open your Profile and double-tap the King logo to reveal your hidden User ID."
+        },
+        "royalmatch": {
+          "example": "Player ID / User Code: ABC123XYZ",
+          "step1": "Open Royal Match and tap your Profile Avatar in the top-left corner to check your account info.",
+          "step2": "To find your unique code/link, go to Leaderboard > Friends tab > Add / Invite Friends.",
+          "step3": "Copy the User ID or unique account code shown on that screen."
+        },
+        "whiteout": {
+          "example": "Player ID (Chief ID): 12345678",
+          "step1": "Open Whiteout Survival and tap your Chief Avatar in the top-left corner of the main screen.",
+          "step2": "On your profile card, look directly below your Chief/Alliance name (next to your #State number).",
+          "step3": "Tap the copy icon next to your numeric Chief ID (do not use your changeable Chief Name)."
+        },
+        "pokemongo": {
+          "example": "Trainer Code: 1234 5678 9012",
+          "step1": "Open Pokémon GO and tap your Trainer Avatar in the bottom-left corner of the map screen.",
+          "step2": "Switch to the Friends tab and tap Add Friend.",
+          "step3": "Your 12-digit Trainer Code is displayed on screen and can be copied directly."
+        },
+        "brawlstars": {
+          "example": "Player Tag: #ABC12345",
+          "step1": "Open Brawl Stars and tap your Profile icon in the top-left corner of the main menu.",
+          "step2": "Look directly below your username to find your Player Tag (starts with #, e.g., #ABC123).",
+          "step3": "Tap your Player Tag to copy it along with the hashtag (#)."
+        },
+        "minecraft": {
+          "example": "Username: StevePlayer123",
+          "step1": "For Minecraft Java Edition, enter your exact Minecraft Username (case-sensitive).",
+          "step2": "For Bedrock Edition, use your linked Xbox Gamertag or Microsoft account Email.",
+          "step3": "Double-check your Username/Email spelling before proceeding to payment."
+        },
+        "default": {
+          "example": "Account ID: 123456789",
+          "step1": "Open the {product} app or official website and log in to the account you want to top up.",
+          "step2": "Tap your Profile / Avatar icon or Settings on the main lobby screen.",
+          "step3": "Copy your Account ID / Username / Tag accurately and paste it into the input field."
+        }
+      }
+    },
     "ppob": {
       "step1Title": "Enter Destination Number",
       "step2Title": "Select Top-Up / Package Nominal",

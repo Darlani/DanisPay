@@ -9,6 +9,7 @@ import {
 
 // IMPORT KOMPONEN SHARED
 import OrderConfirmationModal from "./shared/OrderConfirmationModal";
+import GameIdGuideModal from "./shared/GameIdGuideModal";
 import StickyBottomBar from "./shared/StickyBottomBar";
 import PaymentSection from "./shared/PaymentSection";
 import ContactAndPromoSection from "./shared/ContactAndPromoSection";
@@ -113,6 +114,7 @@ export default function InterfaceGame(props: InterfaceGameProps) {
   } = props;
 
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("");
 
   // State khusus Navigasi Bertingkat (FF & MLBB)
@@ -797,6 +799,7 @@ export default function InterfaceGame(props: InterfaceGameProps) {
               stepHeaderRight={
                 <button
                   type="button"
+                  onClick={() => setIsGuideModalOpen(true)}
                   className="flex items-center gap-1 sm:gap-1.5 mt-1 bg-[#061834]/90 hover:bg-sky-500/20 text-slate-100 hover:text-white px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider transition-all border border-sky-400/45 hover:border-cyan-300/80 shadow-[0_0_12px_rgba(14,165,233,0.18)] cursor-pointer shrink-0"
                 >
                   <HelpCircle size={13} strokeWidth={2.2} className="text-cyan-400 shrink-0" />
@@ -983,6 +986,14 @@ export default function InterfaceGame(props: InterfaceGameProps) {
           uniqueCode={uniqueCode}
           // Gabungkan semua state antrean/pencarian ke isLoading agar tombol cukup mati (disable) tanpa muter-muter
           isLoading={isLoading || isChecking || errorMsg.includes('antrean') || errorMsg.includes('Pending')}
+        />
+
+        {/* MODAL PANDUAN ID AKUN PER GAME */}
+        <GameIdGuideModal
+          isOpen={isGuideModalOpen}
+          onClose={() => setIsGuideModalOpen(false)}
+          productName={product.name}
+          idLabel={getDynamicLabel()}
         />
 
       </div>

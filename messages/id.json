@@ -364,6 +364,143 @@
       "inquiryFailed": "ID tidak ditemukan / gangguan.",
       "nicknameLabel": "Nickname"
     },
+    "gameGuide": {
+      "modalTitle": "Panduan Cari {label}",
+      "modalSubtitle": "Cara menemukan {label} pada game {product}",
+      "exampleFormatLabel": "Contoh Format Penulisan",
+      "stepsTitle": "Langkah Menemukan ID",
+      "securityNote": "Gunakan salin-tempel (copy-paste) agar ID tidak salah ketik. DaPay tidak pernah meminta password akun game Anda.",
+      "understood": "Saya Mengerti",
+      "closeAria": "Tutup panduan",
+      "games": {
+        "mlbb": {
+          "example": "User ID: 123456789 | Zone ID: 1234",
+          "step1": "Buka aplikasi Mobile Legends: Bang Bang, lalu ketuk Avatar (Foto Profil) di pojok kiri atas lobi utama.",
+          "step2": "Lihat di bagian kanan atas halaman profil, terdapat angka format seperti 123456789 (1234).",
+          "step3": "Angka panjang di luar tanda kurung adalah User ID, sedangkan angka di dalam tanda kurung adalah Zone ID."
+        },
+        "hok": {
+          "example": "Player ID (UID): 123456789012345",
+          "step1": "Buka game Honor of Kings, lalu ketuk Avatar Profil Anda di pojok kiri atas layar lobi.",
+          "step2": "Masuk ke tab Info, lalu ketuk ikon Roda Gigi (Pengaturan) di pojok kanan atas kartu profil.",
+          "step3": "Pilih menu UID, lalu ketuk tombol salin pada angka User ID (UID) yang muncul."
+        },
+        "wildrift": {
+          "example": "Riot ID: NamaPemain#1234",
+          "step1": "Buka League of Legends: Wild Rift dan ketuk ikon Profil Anda di pojok kiri atas lobi.",
+          "step2": "Riot ID lengkap Anda (Nama + tanda pagar #Tagline, contoh NamaPemain#1234) tampil di bagian atas profil.",
+          "step3": "Anda juga dapat melihatnya dengan login ke situs resmi account.riotgames.com."
+        },
+        "freefire": {
+          "example": "Player ID: 1234567890",
+          "step1": "Buka game Free Fire dan masuk ke layar lobi utama.",
+          "step2": "Ketuk Banner Profil / Avatar Anda di pojok kiri atas layar.",
+          "step3": "Player ID berupa deretan angka akan terlihat tepat di bawah nickname Anda. Ketuk ikon salin di sebelahnya."
+        },
+        "pubg": {
+          "example": "ID Karakter: 5123456789",
+          "step1": "Buka PUBG Mobile dan masuk ke layar lobi utama.",
+          "step2": "Ketuk Avatar Profil Anda di pojok kanan atas (atau kiri atas sesuai versi UI) untuk membuka Profil.",
+          "step3": "ID Karakter berupa angka tampil tepat di bawah nama karakter Anda. Ketuk ikon salin di sampingnya."
+        },
+        "codm": {
+          "example": "Player ID: 6742819201928374",
+          "step1": "Buka Call of Duty: Mobile, lalu ketuk Avatar Profil di pojok kiri atas layar lobi utama.",
+          "step2": "Buka tab Basic untuk melihat deretan angka Player ID / UID di dekat username Anda dan tekan ikon salin.",
+          "step3": "Alternatif: buka Settings (roda gigi) > Legal and Privacy, Player ID tampil di bagian paling atas."
+        },
+        "fortnite": {
+          "example": "Epic Games ID: a1b2c3d4e5f6...",
+          "step1": "Buka Fortnite, lalu buka Menu Utama melalui ikon profil di pojok kanan atas dan pilih Settings (roda gigi).",
+          "step2": "Masuk ke tab Account and Privacy untuk melihat Epic Games Account ID Anda.",
+          "step3": "Anda juga bisa login ke epicgames.com > Account Information untuk menyalin Epic Games ID."
+        },
+        "valorant": {
+          "example": "Riot ID: NamaPemain#ID1",
+          "step1": "Buka game Valorant di PC, lalu arahkan kursor atau klik ikon Profil Anda di pojok kanan atas lobi.",
+          "step2": "Riot ID lengkap Anda terdiri dari Nama dan Tagline dengan tanda pagar (#), misalnya NamaPemain#ID1.",
+          "step3": "Alternatif: login ke account.riotgames.com, Riot ID & Tagline langsung tampil di bagian atas halaman."
+        },
+        "pointblank": {
+          "example": "ID Akun / Zepetto ID: playerpb123",
+          "step1": "Login ke situs resmi Point Blank (pointblank.id) menggunakan akun Zepetto Anda.",
+          "step2": "Arahkan kursor ke nama akun di pojok kanan atas, lalu pilih menu Info.",
+          "step3": "ID Akun / Zepetto ID Anda akan terlihat pada halaman informasi akun (berbeda dengan nickname karakter)."
+        },
+        "genshin": {
+          "example": "UID (9 Digit): 801234567",
+          "step1": "Buka game Genshin Impact, lalu lihat angka 9 digit yang selalu tampil di pojok kanan bawah layar.",
+          "step2": "Atau buka Menu Paimon (tekan Esc di PC / ketuk ikon Paimon di kiri atas pada HP).",
+          "step3": "UID 9 digit Anda tertera tepat di bawah nickname pada kartu profil (pastikan sesuai server akun Anda)."
+        },
+        "honkai": {
+          "example": "UID (9 Digit): 801234567",
+          "step1": "Buka game Honkai dan buka Menu Ponsel / Profil (tekan Esc di PC atau ketuk ikon di pojok kiri atas pada HP).",
+          "step2": "UID 9 digit serta informasi server Anda tampil tepat di samping nama profil.",
+          "step3": "Ketuk tombol salin di samping UID lalu tempelkan pada kolom input."
+        },
+        "fgo": {
+          "example": "Master ID: 123456789",
+          "step1": "Buka Fate/Grand Order dan masuk ke menu My Room dari halaman utama.",
+          "step2": "Pilih opsi Master Profile (biasanya urutan ke-6 pada daftar menu).",
+          "step3": "Master ID / Friend Code 9 digit Anda akan muncul di bagian atas layar bersama tombol salin."
+        },
+        "monopoly": {
+          "example": "User ID: 123456789",
+          "step1": "Buka aplikasi Monopoly GO di perangkat Anda.",
+          "step2": "Ketuk tombol menu garis tiga (☰) di pojok kanan atas layar utama, lalu pilih Settings di bagian bawah.",
+          "step3": "Gulir ke bagian paling bawah layar Settings untuk melihat dan menyalin User ID Anda."
+        },
+        "coinmaster": {
+          "example": "Player ID / Akun Facebook Terhubung",
+          "step1": "Buka aplikasi Facebook di browser/HP yang terhubung dengan akun Coin Master Anda.",
+          "step2": "Masuk ke Settings & Privacy > Settings > Apps and Websites > Logged in with Facebook.",
+          "step3": "Pilih Coin Master untuk melihat ID aplikasi / Player ID akun Anda."
+        },
+        "candycrush": {
+          "example": "User ID: 1234567890",
+          "step1": "Buka Candy Crush Saga dan ketuk ikon Roda Gigi (Settings) di layar utama.",
+          "step2": "Pilih menu General lalu buka Account and Help; User ID Anda tampil di bagian atas layar.",
+          "step3": "Atau buka Profil Anda, lalu ketuk dua kali logo King untuk menampilkan User ID tersembunyi."
+        },
+        "royalmatch": {
+          "example": "Player ID / User Code: ABC123XYZ",
+          "step1": "Buka Royal Match, lalu ketuk Avatar Profil di pojok kiri atas untuk melihat informasi akun Anda.",
+          "step2": "Untuk melihat kode/tautan akun, buka menu Leaderboard > tab Friends > Add / Invite Friends.",
+          "step3": "Salin User ID atau kode unik akun yang tertera pada halaman tersebut."
+        },
+        "whiteout": {
+          "example": "Player ID (Chief ID): 12345678",
+          "step1": "Buka game Whiteout Survival dan ketuk Avatar Chief Anda di pojok kiri atas layar utama.",
+          "step2": "Pada kartu profil, lihat tepat di bawah nama Chief/Aliansi Anda (di sebelah nomor State #).",
+          "step3": "Ketuk ikon salin di samping angka Chief ID Anda (jangan gunakan Chief Name yang bisa diubah)."
+        },
+        "pokemongo": {
+          "example": "Trainer Code: 1234 5678 9012",
+          "step1": "Buka aplikasi Pokémon GO dan ketuk Avatar Trainer Anda di pojok kiri bawah layar peta.",
+          "step2": "Geser ke tab Friends, lalu ketuk tombol Add Friend.",
+          "step3": "Trainer Code 12 digit Anda ditampilkan di layar tersebut dan dapat langsung disalin."
+        },
+        "brawlstars": {
+          "example": "Player Tag: #ABC12345",
+          "step1": "Buka Brawl Stars dan ketuk ikon Profil Anda di pojok kiri atas menu utama.",
+          "step2": "Lihat tepat di bawah username Anda untuk menemukan Player Tag (diawali tanda #, misalnya #ABC123).",
+          "step3": "Ketuk Player Tag tersebut untuk menyalinnya beserta tanda pagar (#)."
+        },
+        "minecraft": {
+          "example": "Username: StevePlayer123",
+          "step1": "Untuk Minecraft Java Edition, masukkan Username Minecraft Anda secara tepat (perhatikan huruf besar/kecil).",
+          "step2": "Untuk Bedrock Edition, gunakan Xbox Gamertag atau Email akun Microsoft yang terhubung.",
+          "step3": "Pastikan ejaan Username/Email sudah benar sebelum melanjutkan pembayaran."
+        },
+        "default": {
+          "example": "ID Akun: 123456789",
+          "step1": "Buka aplikasi atau situs resmi game {product}, lalu login ke akun yang ingin diisi.",
+          "step2": "Ketuk ikon Profil / Avatar atau Pengaturan (Settings) di layar lobi utama.",
+          "step3": "Salin nomor ID / Username / Tag akun Anda secara tepat lalu tempelkan pada kolom input."
+        }
+      }
+    },
     "ppob": {
       "step1Title": "Masukkan Nomor Tujuan",
       "step2Title": "Pilih Nominal Pulsa / Paket",
