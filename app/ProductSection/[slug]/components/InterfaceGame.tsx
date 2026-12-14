@@ -63,6 +63,36 @@ interface InterfaceGameProps {
   onPreCheckout: () => Promise<void>;
 }
 
+const ACCOUNT_ID_LABEL_RULES: ReadonlyArray<{ keywords: readonly string[]; label: string }> = [
+  { keywords: ["crossfire"], label: "Player ID" },
+  { keywords: ["league of legends", "valorant"], label: "Riot ID" },
+  { keywords: ["mobile legends", "mlbb"], label: "User ID" },
+  { keywords: ["arena breakout", "arena of valor", "free fire", "honor of kings", "candy crush", "royal match", "whiteout survival", "metal slug", "one punch man", "undawn"], label: "Player ID" },
+  { keywords: ["call of duty", "genshin", "honkai", "fc mobile", "tower of fantasy", "kings choice"], label: "UID" },
+  { keywords: ["pubg"], label: "ID Karakter" },
+  { keywords: ["sausage man"], label: "Character ID" },
+  { keywords: ["point blank"], label: "ID Akun" },
+  { keywords: ["coin master"], label: "Device ID" },
+  { keywords: ["fortnite"], label: "Epic Games ID" },
+  { keywords: ["pokemon go", "pokémon go"], label: "Trainer Code" },
+  { keywords: ["brawl stars"], label: "Player Tag" },
+  { keywords: ["minecraft"], label: "Username / Email" },
+  { keywords: ["growtopia"], label: "GrowID" },
+  { keywords: ["lords mobile"], label: "IGG ID" },
+  { keywords: ["stumble guys"], label: "Username" },
+  { keywords: ["super sus"], label: "Space ID" },
+  { keywords: ["zepeto"], label: "ZEPETO ID" },
+  { keywords: ["state of survival"], label: "Chief ID" },
+];
+
+function resolveAccountIdLabel(productName: string): string {
+  const lower = productName.toLowerCase();
+  const matched = ACCOUNT_ID_LABEL_RULES.find((rule) =>
+    rule.keywords.some((kw) => lower.includes(kw))
+  );
+  return matched ? matched.label : "User ID";
+}
+
 // 💡 MESIN PENYARING NAMA DI FRONTEND (Testing Gratis Tanpa Potong Saldo!)
 function formatGameName(rawName: string): string {
   if (!rawName) return "Pelanggan Valid";
@@ -413,7 +443,8 @@ export default function InterfaceGame(props: InterfaceGameProps) {
     });
   }, [processedItems, activeTab, availableSubBrands, advRegion, advCategory, advSubCategory]);
 
-  const isMLBB = product.name.toLowerCase().includes('legends');
+  const normalizedProductName = (product?.name || "").toLowerCase();
+  const isMLBB = normalizedProductName.includes('mobile legends') || normalizedProductName.includes('mlbb');
 
   const isReadyToCheckout = !!selectedItemId &&
                             accId.length >= 3 &&
@@ -449,31 +480,7 @@ export default function InterfaceGame(props: InterfaceGameProps) {
     }
   };
 
-  const getDynamicLabel = () => {
-    const name = product.name.toLowerCase();
-    if (name.includes('legends')) return "User ID";
-    if (name.includes('honor of kings')) return "Player ID";
-    if (name.includes('league of legends')) return "Riot ID";
-    if (name.includes('free fire')) return "Player ID";
-    if (name.includes('pubg')) return "ID Karakter";
-    if (name.includes('call of duty')) return "Player ID";
-    if (name.includes('fortnite')) return "Epic Games ID";
-    if (name.includes('valorant')) return "Riot ID";
-    if (name.includes('point blank')) return "ID Akun";
-    if (name.includes('genshin')) return "UID";
-    if (name.includes('honkai')) return "UID";
-    if (name.includes('fate/grand order')) return "User ID";
-    if (name.includes('monopoly')) return "User ID";
-    if (name.includes('coin master')) return "Player ID";
-    if (name.includes('candy crush')) return "Player ID";
-    if (name.includes('royal match')) return "Player ID";
-    if (name.includes('whiteout survival')) return "Player ID";
-    if (name.includes('pokemon go')) return "Trainer Code";
-    if (name.includes('brawl stars')) return "Player Tag";
-    if (name.includes('minecraft')) return "Username / Email";
-
-    return "User ID";
-  };
+  const getDynamicLabel = () => resolveAccountIdLabel(product.name || "");
 
   const onConfirmCheckout = () => {
     if (inquirySkus.length > 0 && errorMsg) {

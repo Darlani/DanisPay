@@ -6,7 +6,12 @@ import { HelpCircle, ShieldCheck, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
 type GameGuideKey =
+  | "crossfire"
   | "mlbb"
+  | "arenaBreakout"
+  | "aov"
+  | "au2"
+  | "beTheKing"
   | "hok"
   | "wildrift"
   | "freefire"
@@ -29,7 +34,12 @@ type GameGuideKey =
   | "default";
 
 const GAME_GUIDE_RULES: ReadonlyArray<{ keywords: readonly string[]; key: GameGuideKey }> = [
+  { keywords: ["crossfire"], key: "crossfire" },
   { keywords: ["mobile legends", "mlbb", "legends"], key: "mlbb" },
+  { keywords: ["arena breakout"], key: "arenaBreakout" },
+  { keywords: ["arena of valor", "aov"], key: "aov" },
+  { keywords: ["au2 mobile", "au2"], key: "au2" },
+  { keywords: ["be the king"], key: "beTheKing" },
   { keywords: ["honor of kings", "hok"], key: "hok" },
   { keywords: ["league of legends", "wild rift"], key: "wildrift" },
   { keywords: ["free fire"], key: "freefire" },
@@ -61,6 +71,15 @@ function resolveGameGuideKey(productName: string): GameGuideKey {
 
 const GAME_GUIDE_IMAGES: Partial<Record<GameGuideKey, string>> = {
   mlbb: "/Panduan/panduan_MLBB.webp",
+  arenaBreakout: "/Panduan/panduan_ArenaBreakout.webp",
+  aov: "/Panduan/panduan_ArenaOfValor.webp",
+  au2: "/Panduan/panduan_AU2Mobile.webp",
+  beTheKing: "/Panduan/panduan_BeTheKing.webp",
+  brawlstars: "/Panduan/panduan_BrawlStars.webp",
+  codm: "/Panduan/panduan_CallOfDutyMobile.webp",
+  candycrush: "/Panduan/panduan_CandyCrushSaga.webp",
+  coinmaster: "/Panduan/panduan_CoinMaster.webp",
+  crossfire: "/Panduan/panduan_Crossfire.webp",
 };
 
 interface GameIdGuideModalProps {
@@ -107,18 +126,9 @@ export default function GameIdGuideModal({
           role="dialog"
           aria-modal="true"
           aria-label={t("products.gameGuide.modalTitle", { label: idLabel })}
-          className="relative z-10 w-fit max-w-[min(88vw,360px)] sm:max-w-[420px] md:max-w-[440px] max-h-[calc(100dvh-1.5rem)] p-[1.5px] rounded-2xl sm:rounded-3xl bg-sky-400/35 flex flex-col shadow-[0_24px_60px_rgba(2,10,24,0.92),0_0_28px_rgba(14,165,233,0.2)] overflow-hidden animate-in zoom-in-95 duration-200 pointer-events-auto"
+          className="relative z-10 w-fit max-w-[min(92vw,420px)] sm:max-w-[540px] md:max-w-[600px] max-h-[calc(100dvh-1.5rem)] p-[1.5px] rounded-2xl sm:rounded-3xl bg-sky-400/35 flex flex-col shadow-[0_24px_60px_rgba(2,10,24,0.92),0_0_28px_rgba(14,165,233,0.2)] overflow-hidden animate-in zoom-in-95 duration-200 pointer-events-auto"
         >
-          <div className="relative z-10 flex flex-col rounded-[calc(1rem-1.5px)] sm:rounded-[calc(1.5rem-1.5px)] bg-[#040c1c] overflow-hidden">
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={t("products.gameGuide.closeAria")}
-              className="absolute top-2 right-2 z-20 p-1.5 rounded-full bg-[#040c1c]/85 hover:bg-rose-500/85 text-slate-100 hover:text-white border border-sky-400/40 shadow-lg backdrop-blur-sm transition-colors cursor-pointer"
-            >
-              <X size={16} />
-            </button>
-
+          <div className="relative z-10 rounded-[calc(1rem-1.5px)] sm:rounded-[calc(1.5rem-1.5px)] bg-[#040c1c] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={guideImage}
@@ -126,14 +136,14 @@ export default function GameIdGuideModal({
                 label: idLabel,
                 product: productName,
               })}
-              className="block w-full max-h-[64dvh] sm:max-h-[68dvh] h-auto object-contain"
+              className="block w-full max-h-[74dvh] sm:max-h-[78dvh] h-auto object-contain"
             />
 
-            <div className="shrink-0 px-4 py-2.5 sm:py-3 border-t border-sky-400/20 bg-[#040c1c] flex justify-center">
+            <div className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-20">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-7 py-2 rounded-full bg-[linear-gradient(180deg,#027bff_0%,#0052ef_55%,#0042c7_100%)] hover:brightness-110 border border-[#00e5ff] text-white font-bold text-xs sm:text-sm shadow-[0_0_16px_rgba(0,229,255,0.38)] active:scale-95 transition-all cursor-pointer"
+                className="px-5 py-1.5 sm:px-7 sm:py-2 rounded-full bg-[linear-gradient(180deg,#027bff_0%,#0052ef_55%,#0042c7_100%)] hover:brightness-110 text-white font-bold text-[11px] sm:text-xs shadow-[0_4px_16px_rgba(2,10,24,0.65)] active:scale-95 transition-all whitespace-nowrap cursor-pointer"
               >
                 {t("products.gameGuide.understood")}
               </button>
