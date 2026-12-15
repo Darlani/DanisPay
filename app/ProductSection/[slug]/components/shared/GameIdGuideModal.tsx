@@ -21,12 +21,34 @@ type GameGuideKey =
   | "valorant"
   | "pointblank"
   | "genshin"
+  | "honkaiImpact3"
   | "honkai"
+  | "growtopia"
+  | "harryPotter"
+  | "heroesEvolved"
+  | "identityV"
+  | "kingsChoice"
+  | "laplaceM"
+  | "lifeAfter"
+  | "lol"
+  | "lordsMobile"
+  | "metalSlug"
+  | "fcMobile"
   | "fgo"
+  | "footballMaster2"
   | "monopoly"
+  | "muOrigin3"
+  | "onePunchMan"
+  | "ragnarokM"
+  | "ragnarokOrigin"
+  | "ragnarokTwilight"
+  | "revelation"
   | "coinmaster"
   | "candycrush"
   | "royalmatch"
+  | "sausageMan"
+  | "sealMSea"
+  | "segaFootball"
   | "whiteout"
   | "pokemongo"
   | "brawlstars"
@@ -35,13 +57,14 @@ type GameGuideKey =
 
 const GAME_GUIDE_RULES: ReadonlyArray<{ keywords: readonly string[]; key: GameGuideKey }> = [
   { keywords: ["crossfire"], key: "crossfire" },
+  { keywords: ["wild rift"], key: "wildrift" },
+  { keywords: ["league of legends"], key: "lol" },
   { keywords: ["mobile legends", "mlbb", "legends"], key: "mlbb" },
   { keywords: ["arena breakout"], key: "arenaBreakout" },
   { keywords: ["arena of valor", "aov"], key: "aov" },
   { keywords: ["au2 mobile", "au2"], key: "au2" },
   { keywords: ["be the king"], key: "beTheKing" },
   { keywords: ["honor of kings", "hok"], key: "hok" },
-  { keywords: ["league of legends", "wild rift"], key: "wildrift" },
   { keywords: ["free fire"], key: "freefire" },
   { keywords: ["pubg"], key: "pubg" },
   { keywords: ["call of duty", "codm"], key: "codm" },
@@ -49,12 +72,33 @@ const GAME_GUIDE_RULES: ReadonlyArray<{ keywords: readonly string[]; key: GameGu
   { keywords: ["valorant"], key: "valorant" },
   { keywords: ["point blank"], key: "pointblank" },
   { keywords: ["genshin"], key: "genshin" },
+  { keywords: ["growtopia"], key: "growtopia" },
+  { keywords: ["harry potter", "magic awakened"], key: "harryPotter" },
+  { keywords: ["heroes evolved"], key: "heroesEvolved" },
+  { keywords: ["honkai impact"], key: "honkaiImpact3" },
   { keywords: ["honkai"], key: "honkai" },
-  { keywords: ["fate/grand order", "fgo"], key: "fgo" },
+  { keywords: ["identity v"], key: "identityV" },
+  { keywords: ["kings choice", "king's choice"], key: "kingsChoice" },
+  { keywords: ["laplace m"], key: "laplaceM" },
+  { keywords: ["lifeafter", "life after"], key: "lifeAfter" },
+  { keywords: ["lords mobile"], key: "lordsMobile" },
+  { keywords: ["metal slug"], key: "metalSlug" },
+  { keywords: ["fc mobile", "ea sports fc"], key: "fcMobile" },
+  { keywords: ["fate/grand order", "fate grand order", "fgo"], key: "fgo" },
+  { keywords: ["football master 2", "football master"], key: "footballMaster2" },
   { keywords: ["monopoly"], key: "monopoly" },
+  { keywords: ["mu origin 3", "mu origin"], key: "muOrigin3" },
+  { keywords: ["one punch man"], key: "onePunchMan" },
+  { keywords: ["ragnarok m", "eternal love"], key: "ragnarokM" },
+  { keywords: ["ragnarok origin"], key: "ragnarokOrigin" },
+  { keywords: ["ragnarok twilight"], key: "ragnarokTwilight" },
+  { keywords: ["revelation"], key: "revelation" },
   { keywords: ["coin master"], key: "coinmaster" },
   { keywords: ["candy crush"], key: "candycrush" },
   { keywords: ["royal match"], key: "royalmatch" },
+  { keywords: ["sausage man"], key: "sausageMan" },
+  { keywords: ["seal m"], key: "sealMSea" },
+  { keywords: ["football club champions", "sega football"], key: "segaFootball" },
   { keywords: ["whiteout survival"], key: "whiteout" },
   { keywords: ["pokemon go", "pokémon go"], key: "pokemongo" },
   { keywords: ["brawl stars"], key: "brawlstars" },
@@ -80,6 +124,39 @@ const GAME_GUIDE_IMAGES: Partial<Record<GameGuideKey, string>> = {
   candycrush: "/Panduan/panduan_CandyCrushSaga.webp",
   coinmaster: "/Panduan/panduan_CoinMaster.webp",
   crossfire: "/Panduan/panduan_Crossfire.webp",
+  fcMobile: "/Panduan/panduan_FCMobile.webp",
+  fgo: "/Panduan/panduan_FateGrandOrder.webp",
+  footballMaster2: "/Panduan/panduan_FootballMaster2.webp",
+  fortnite: "/Panduan/panduan_Fortnite.webp",
+  freefire: "/Panduan/panduan_FreeFire.webp",
+  genshin: "/Panduan/panduan_GenshinImpact.webp",
+  growtopia: "/Panduan/panduan_Growtopia.webp",
+  harryPotter: "/Panduan/panduan_HarryPotterMagicAwakened.webp",
+  heroesEvolved: "/Panduan/panduan_HeroesEvolved.webp",
+  honkaiImpact3: "/Panduan/panduan_HonkaiImpact3.webp",
+  honkai: "/Panduan/panduan_HonkaiStarRail.webp",
+  hok: "/Panduan/panduan_HonorOfKings.webp",
+  identityV: "/Panduan/panduan_IdentityV.webp",
+  kingsChoice: "/Panduan/panduan_KingsChoice.webp",
+  laplaceM: "/Panduan/panduan_LaplaceM.webp",
+  lifeAfter: "/Panduan/panduan_LifeAfterCredits.webp",
+  lol: "/Panduan/panduan_LeagueOfLegends.webp",
+  lordsMobile: "/Panduan/panduan_LordsMobile.webp",
+  metalSlug: "/Panduan/panduan_MetalSlugAwakening.webp",
+  monopoly: "/Panduan/panduan_MonopolyGo.webp",
+  muOrigin3: "/Panduan/panduan_MUOrigin3.webp",
+  onePunchMan: "/Panduan/panduan_OnePunchMan.webp",
+  pointblank: "/Panduan/panduan_PointBlank.webp",
+  pubg: "/Panduan/panduan_PUBGMobile.webp",
+  ragnarokM: "/Panduan/panduan_RagnarokMEternalLove.webp",
+  ragnarokOrigin: "/Panduan/panduan_RagnarokOrigin.webp",
+  ragnarokTwilight: "/Panduan/panduan_RagnarokTwilight.webp",
+  revelation: "/Panduan/panduan_RevelationInfiniteJourney.webp",
+  royalmatch: "/Panduan/panduan_RoyalMatch.webp",
+  sausageMan: "/Panduan/panduan_SausageMan.webp",
+  sealMSea: "/Panduan/panduan_SealMSea.webp",
+  segaFootball: "/Panduan/panduan_SegaFootballClubChampions.webp",
+  wildrift: "/Panduan/panduan_WildRift.webp",
 };
 
 interface GameIdGuideModalProps {
@@ -126,7 +203,7 @@ export default function GameIdGuideModal({
           role="dialog"
           aria-modal="true"
           aria-label={t("products.gameGuide.modalTitle", { label: idLabel })}
-          className="relative z-10 w-fit max-w-[min(92vw,420px)] sm:max-w-[540px] md:max-w-[600px] max-h-[calc(100dvh-1.5rem)] p-[1.5px] rounded-2xl sm:rounded-3xl bg-sky-400/35 flex flex-col shadow-[0_24px_60px_rgba(2,10,24,0.92),0_0_28px_rgba(14,165,233,0.2)] overflow-hidden animate-in zoom-in-95 duration-200 pointer-events-auto"
+          className="relative z-10 w-fit max-w-[min(92vw,420px)] sm:max-w-135 md:max-w-150 max-h-[calc(100dvh-1.5rem)] p-[1.5px] rounded-2xl sm:rounded-3xl bg-sky-400/35 flex flex-col shadow-[0_24px_60px_rgba(2,10,24,0.92),0_0_28px_rgba(14,165,233,0.2)] overflow-hidden animate-in zoom-in-95 duration-200 pointer-events-auto"
         >
           <div className="relative z-10 rounded-[calc(1rem-1.5px)] sm:rounded-[calc(1.5rem-1.5px)] bg-[#040c1c] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -214,7 +291,7 @@ export default function GameIdGuideModal({
               <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300/90 block">
                 {t("products.gameGuide.exampleFormatLabel")}
               </span>
-              <p className="text-xs sm:text-[13px] font-mono font-bold text-cyan-300 break-words">
+              <p className="text-xs sm:text-[13px] font-mono font-bold text-cyan-300 wrap-break-word">
                 {exampleText}
               </p>
             </div>

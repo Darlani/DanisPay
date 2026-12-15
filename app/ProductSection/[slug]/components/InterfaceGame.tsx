@@ -66,12 +66,11 @@ interface InterfaceGameProps {
 const ACCOUNT_ID_LABEL_RULES: ReadonlyArray<{ keywords: readonly string[]; label: string }> = [
   { keywords: ["crossfire"], label: "Player ID" },
   { keywords: ["league of legends", "valorant"], label: "Riot ID" },
-  { keywords: ["mobile legends", "mlbb"], label: "User ID" },
-  { keywords: ["arena breakout", "arena of valor", "free fire", "honor of kings", "candy crush", "royal match", "whiteout survival", "metal slug", "one punch man", "undawn"], label: "Player ID" },
-  { keywords: ["call of duty", "genshin", "honkai", "fc mobile", "tower of fantasy", "kings choice"], label: "UID" },
-  { keywords: ["pubg"], label: "ID Karakter" },
-  { keywords: ["sausage man"], label: "Character ID" },
-  { keywords: ["point blank"], label: "ID Akun" },
+  { keywords: ["mobile legends", "mlbb", "royal match"], label: "User ID" },
+  { keywords: ["arena breakout", "arena of valor", "free fire", "honor of kings", "heroes evolved", "honkai impact", "identity v", "kings choice", "king's choice", "candy crush", "whiteout survival", "metal slug", "undawn"], label: "Player ID" },
+  { keywords: ["call of duty", "genshin", "honkai", "fc mobile", "tower of fantasy", "one punch man"], label: "UID" },
+  { keywords: ["pubg", "sausage man", "ragnarok m"], label: "Character ID" },
+  { keywords: ["point blank"], label: "Zepetto ID" },
   { keywords: ["coin master"], label: "Device ID" },
   { keywords: ["fortnite"], label: "Epic Games ID" },
   { keywords: ["pokemon go", "pokémon go"], label: "Trainer Code" },
@@ -83,6 +82,10 @@ const ACCOUNT_ID_LABEL_RULES: ReadonlyArray<{ keywords: readonly string[]; label
   { keywords: ["super sus"], label: "Space ID" },
   { keywords: ["zepeto"], label: "ZEPETO ID" },
   { keywords: ["state of survival"], label: "Chief ID" },
+  { keywords: ["ragnarok origin"], label: "Secret Code" },
+  { keywords: ["ragnarok twilight", "football club champions", "sega football"], label: "Account ID" },
+  { keywords: ["revelation"], label: "Role ID" },
+  { keywords: ["seal m"], label: "CSCODE" },
 ];
 
 function resolveAccountIdLabel(productName: string): string {
